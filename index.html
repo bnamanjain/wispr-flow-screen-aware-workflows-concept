@@ -5,8 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="dark">
   <meta name="theme-color" content="#171714">
-  <title>Wispr Flow — Screen-aware Workflows</title>
-  <meta name="description" content="An interactive concept for screen-aware meeting workflows in Wispr Flow.">
+  <title>Wispr Notetaker + Screen Context — Product Concept</title>
+  <meta name="description" content="A simple product concept for linking Wispr meeting notes to the exact screen being discussed.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23171714'/%3E%3Cpath d='M18 22v20M27 16v32M36 21v22M45 26v12' stroke='%23f4f0e8' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -20,7 +21,7 @@
       <nav class="primary-nav">
         <button class="nav-item" type="button" data-nav="dictation"><span class="nav-icon">⌁</span><span>Dictation</span></button>
         <button class="nav-item is-active" type="button" data-nav="notetaker"><span class="nav-icon">◉</span><span>Notetaker</span></button>
-        <button class="nav-item" type="button" data-nav="workflows"><span class="nav-icon">⌘</span><span>Workflows</span><span class="nav-count">3</span></button>
+        <button class="nav-item" type="button" data-nav="workflows"><span class="nav-icon">⌘</span><span>Visual briefs</span><span class="nav-count">Concept</span></button>
         <button class="nav-item" type="button" data-nav="insights"><span class="nav-icon">⌗</span><span>Insights</span></button>
         <button class="nav-item" type="button" data-nav="dictionary"><span class="nav-icon">Aa</span><span>Dictionary</span></button>
         <button class="nav-item" type="button" data-nav="scratchpad"><span class="nav-icon">□</span><span>Scratchpad</span></button>
@@ -28,7 +29,7 @@
 
       <div class="sidebar-note">
         <span class="pulse-dot"></span>
-        <div><strong>Screen-aware</strong><small>Context that moves work forward</small></div>
+        <div><strong>Proposed add-on</strong><small>Words linked to exact screens</small></div>
       </div>
 
       <nav class="secondary-nav">
@@ -41,14 +42,22 @@
     <header class="mobile-header">
       <a class="brand" href="#notetaker" data-nav="notetaker"><span class="wordmark"><i></i><i></i><i></i><i></i><i></i></span><span>flow</span></a>
       <button class="mobile-tab is-active" data-nav="notetaker">Notetaker</button>
-      <button class="mobile-tab" data-nav="workflows">Workflows <span class="nav-count">3</span></button>
+      <button class="mobile-tab" data-nav="workflows">Visual briefs</button>
     </header>
 
     <main class="main">
       <section class="view is-visible" data-view-panel="notetaker" aria-labelledby="notetaker-title">
         <div class="page-head">
-          <div><span class="eyebrow">TODAY · AUGUST 7</span><h1 id="notetaker-title">Good morning, Naman.</h1><p>Stay present. Flow will remember what was said—and what was shown.</p></div>
+          <div><span class="eyebrow">PRODUCT CONCEPT · CURRENT VS PROPOSED</span><h1 id="notetaker-title">Good morning, Naman.</h1><p>This prototype starts with today’s Notetaker, then demonstrates one proposed add-on.</p></div>
           <button class="button button-secondary" type="button" data-new-note><span>＋</span> New note</button>
+        </div>
+
+        <div class="concept-explainer" aria-label="Current product gap and proposal">
+          <article><span>TODAY</span><strong>Meeting audio → transcript, summary, and actions</strong><small>Wispr understands what people say.</small></article>
+          <span class="concept-arrow">→</span>
+          <article class="gap"><span>MISSING</span><strong>Which exact screen or component “this” refers to</strong><small>The visual reference is lost.</small></article>
+          <span class="concept-arrow">→</span>
+          <article class="proposal"><span>PROPOSAL</span><strong>Link the comment to a screenshot and pointer</strong><small>One clear visual action brief.</small></article>
         </div>
 
         <div class="section-label"><span>Up next</span><span>Synced with Google Calendar</span></div>
@@ -56,14 +65,14 @@
           <div class="meeting-time"><strong>11:30</strong><small>Now</small></div>
           <div class="meeting-accent" aria-hidden="true"></div>
           <div class="meeting-info">
-            <div class="meeting-meta"><span class="live-chip">STARTING NOW</span><span>30 min</span><span>Google Meet</span></div>
+            <div class="meeting-meta"><span class="live-chip">NOTETAKER READY</span><span>30 min</span><span>Google Meet</span></div>
             <h2>Booking Flow Reschedule Review</h2>
-            <p>Review the booking, release, and reschedule experience before launch.</p>
+            <p>Current Notetaker will transcribe the meeting and prepare notes.</p>
             <div class="attendees"><div class="avatar-stack"><span>NJ</span><span>SK</span><span>AD</span><span>+1</span></div><span>Naman, Suryansh, Aditi + 1</span></div>
           </div>
           <div class="meeting-action">
             <button class="button button-primary button-large" type="button" data-start><span class="record-icon">●</span> Start Notetaker</button>
-            <small>Screen context available</small>
+            <small>Next: optionally add proposed Screen Context</small>
           </div>
         </article>
 
@@ -76,7 +85,7 @@
         <div class="recent-heading"><div><span class="eyebrow">RECENT</span><h2>Your meeting memory</h2></div><button class="text-button" type="button" data-nav="workflows">See all workflows →</button></div>
         <div class="memory-grid">
           <article class="memory-card"><div class="memory-icon">✦</div><span class="status success">Complete</span><h3>Therapist availability sync</h3><p>Notes, 4 decisions, 6 action items</p><small>Yesterday · 42 min</small></article>
-          <article class="memory-card"><div class="memory-icon">⌘</div><span class="status purple">Workflow</span><h3>Care Ops dashboard review</h3><p>5 screen moments turned into tasks</p><small>Aug 5 · 31 min</small></article>
+          <article class="memory-card"><div class="memory-icon">⌘</div><span class="status purple">Concept</span><h3>Proposed screen-aware review</h3><p>Example of the optional Screen Context add-on</p><small>Future experience</small></article>
           <article class="memory-card empty-card"><div class="memory-icon">＋</div><h3>Start an ad-hoc note</h3><p>Record a thought or capture a quick walkthrough.</p><button class="text-button" type="button" data-new-note>New note →</button></article>
         </div>
       </section>
@@ -85,25 +94,24 @@
         <div class="back-row"><button class="back-button" type="button" data-cancel>← Back to Notetaker</button><span class="secure-label">● Private by default</span></div>
         <div class="setup-layout">
           <div class="setup-copy">
-            <span class="eyebrow">SET UP NOTETAKER</span>
-            <h1 id="permission-title">Give Flow the context<br>to understand the work.</h1>
-            <p>Choose exactly what Flow can hear and see. You can pause any source during the meeting.</p>
-            <div class="context-diagram" aria-label="Voice, screen and cursor become a workflow">
-              <div><span class="diagram-icon">◉</span><small>Conversation</small></div><span>＋</span>
-              <div><span class="diagram-icon">▣</span><small>Screen</small></div><span>＋</span>
-              <div><span class="diagram-icon">↖</span><small>Pointer</small></div><span>→</span>
-              <div class="diagram-result"><span class="diagram-icon">✦</span><small>Workflow</small></div>
+            <span class="eyebrow">OPTIONAL · SCREEN CONTEXT</span>
+            <h1 id="permission-title">Add the screen to this meeting?</h1>
+            <p>Normal Notetaker is already ready. The proposed add-on lets Wispr connect comments such as “change this banner” to the exact screen being discussed.</p>
+            <div class="context-diagram" aria-label="Words and screen become a clear action">
+              <div><span class="diagram-icon">◉</span><small>What was said</small></div><span>＋</span>
+              <div><span class="diagram-icon">▣</span><small>What was shown</small></div><span>→</span>
+              <div class="diagram-result"><span class="diagram-icon">✦</span><small>Clear action</small></div>
             </div>
           </div>
           <div class="permission-card">
-            <div class="permission-title-row"><div><h2>Booking Flow Reschedule Review</h2><p>Google Meet · Starting now</p></div><span class="step-count">1 of 2</span></div>
+            <div class="permission-title-row"><div><h2>Add Screen Context?</h2><p>Booking Flow Reschedule Review · Starting now</p></div><span class="step-count">OPTIONAL</span></div>
+            <div class="baseline-ready"><span class="success-mark-mini">✓</span><div><strong>Notetaker is already ready</strong><small>Transcription · Speaker detection · Summary · Decisions · Actions</small></div><span class="status success">ACTIVE</span></div>
             <div class="permission-list">
-              <label class="permission-row"><span class="permission-icon">◉</span><span><strong>Microphone</strong><small>Your voice in this meeting</small></span><input type="checkbox" data-permission="microphone" checked><span class="switch" aria-hidden="true"></span></label>
-              <label class="permission-row"><span class="permission-icon">≋</span><span><strong>System audio</strong><small>Voices from the meeting</small></span><input type="checkbox" data-permission="audio" checked><span class="switch" aria-hidden="true"></span></label>
-              <label class="permission-row featured"><span class="permission-icon">▣</span><span><strong>Screen context</strong><small>Visible app, cursor and screen changes</small></span><span class="new-badge">NEW</span><input type="checkbox" data-permission="screen" checked><span class="switch" aria-hidden="true"></span></label>
+              <label class="permission-row featured"><span class="permission-icon">▣</span><span><strong>Link comments to the screen I share</strong><small>Save the exact screen and pointer behind important decisions</small></span><span class="new-badge">PROPOSED ADD-ON</span><input type="checkbox" data-permission="screen" checked><span class="switch" aria-hidden="true"></span></label>
             </div>
-            <div class="privacy-note"><span>⌁</span><p><strong>You stay in control.</strong> Flow only understands the source you select, while it is visible. It cannot access another participant’s computer.</p></div>
-            <div class="card-actions"><button class="button button-ghost" type="button" data-cancel>Cancel</button><button class="button button-primary" type="button" data-next-permission>Choose screen <span>→</span></button></div>
+            <div class="privacy-controls"><label><input type="checkbox" checked><span>Hide notification previews</span></label><label><input type="checkbox" checked><span>Exclude password and payment fields</span></label></div>
+            <div class="privacy-note"><span>⌁</span><p><strong>Only during this meeting.</strong> Flow understands only the source you choose. Pause it anytime without pausing transcription.</p></div>
+            <div class="card-actions"><button class="button button-ghost" type="button" data-cancel>Use normal Notetaker only</button><button class="button button-primary" type="button" data-next-permission>Choose one screen <span>→</span></button></div>
           </div>
         </div>
       </section>
@@ -111,28 +119,28 @@
       <section class="view" data-view-panel="source" aria-labelledby="source-title">
         <div class="modal-scrim">
           <div class="source-dialog" role="dialog" aria-modal="true" aria-labelledby="source-title">
-            <div class="dialog-head"><div><span class="eyebrow">SCREEN CONTEXT · 2 OF 2</span><h2 id="source-title">Choose what Flow can see</h2><p>Select one source. A green border will remind you what is being captured.</p></div><button class="icon-button close-button" type="button" data-back-permission aria-label="Close">×</button></div>
+            <div class="dialog-head"><div><span class="eyebrow">PROPOSED SCREEN CONTEXT · THIS MEETING ONLY</span><h2 id="source-title">Choose one screen to link to the notes</h2><p>Wispr will use only this selected source and only for this meeting.</p></div><button class="icon-button close-button" type="button" data-back-permission aria-label="Close">×</button></div>
             <div class="source-tabs" role="tablist"><button type="button" class="is-active" role="tab" aria-selected="true">Entire screen</button><button type="button" role="tab" aria-selected="false" data-source-filter="window">Window</button><button type="button" role="tab" aria-selected="false" data-source-filter="tab">Browser tab</button></div>
             <div class="source-grid">
               <button class="source-option is-selected" type="button" data-source="Display 1 · Meeting and Ops App" aria-pressed="true"><span class="screen-preview desktop-preview"><span class="browser-mini"></span><span class="ops-mini"></span></span><span><strong>Display 1</strong><small>Meeting and Ops App</small></span><span class="selected-check">✓</span></button>
               <button class="source-option" type="button" data-source="Google Meet window" aria-pressed="false"><span class="screen-preview meet-preview"><i>NJ</i><i>SK</i><i>AD</i><i>+1</i></span><span><strong>Google Meet</strong><small>meet.google.com</small></span><span class="selected-check">✓</span></button>
               <button class="source-option" type="button" data-source="Allo Operations window" aria-pressed="false"><span class="screen-preview ops-preview"><span></span><span></span><span></span></span><span><strong>Allo Operations</strong><small>Ops App window</small></span><span class="selected-check">✓</span></button>
             </div>
-            <label class="consent-row"><input type="checkbox" data-consent><span class="checkmark"></span><span><strong>I’ve informed everyone in the meeting.</strong><small>Participants know this meeting is recorded, transcribed, and may include visible screen content.</small></span></label>
-            <div class="dialog-footer"><span class="source-summary"><i class="green-dot"></i><span data-source-label>Display 1 · Meeting and Ops App</span></span><div><button class="button button-ghost" type="button" data-back-permission>Back</button><button class="button button-primary" type="button" data-begin disabled>Share & start meeting</button></div></div>
+            <label class="consent-row"><input type="checkbox" data-consent><span class="checkmark"></span><span><strong>I’ve informed everyone that Screen Context is on.</strong><small>Participants know the meeting is transcribed and selected visible content may be included in the meeting note.</small></span></label>
+            <div class="dialog-footer"><span class="source-summary"><i class="green-dot"></i><span data-source-label>Display 1 · Meeting and Ops App</span></span><div><button class="button button-ghost" type="button" data-back-permission>Back</button><button class="button button-primary" type="button" data-begin disabled>Share screen & start</button></div></div>
           </div>
         </div>
       </section>
 
       <section class="view" data-view-panel="live" aria-labelledby="live-title">
         <div class="live-head">
-          <div><div class="recording-line"><span class="recording-dot"></span><strong>Meeting started</strong><span class="timer" data-timer>00:00</span></div><h1 id="live-title">Booking Flow Reschedule Review</h1><p>Flow is connecting the conversation to what’s visible.</p></div>
+          <div><div class="recording-line"><span class="recording-dot"></span><strong>Meeting started</strong><span class="timer" data-timer>00:00</span></div><h1 id="live-title">Booking Flow Reschedule Review</h1><p>Proposed Screen Context is linking important comments to the selected screen.</p></div>
           <div class="live-actions"><button class="icon-button" type="button" data-pause aria-label="Pause capture">Ⅱ</button><button class="button button-danger" type="button" data-end><span>■</span> End meeting</button></div>
         </div>
         <div class="capture-status">
-          <button type="button" class="source-pill is-on" data-toggle-source="microphone"><span>◉</span> Microphone <strong>On</strong></button>
-          <button type="button" class="source-pill is-on" data-toggle-source="audio"><span>≋</span> System audio <strong>On</strong></button>
-          <button type="button" class="source-pill is-on" data-toggle-source="screen"><span>▣</span> Screen context <strong>On</strong></button>
+          <span class="baseline-pill"><span>◉</span> Notetaker <strong>Transcribing · 3 speakers</strong></span>
+          <button type="button" class="source-pill is-on" data-toggle-source="screen"><span>▣</span> Screen Context <strong>On</strong></button>
+          <span class="privacy-live">⌁ Notifications hidden · Sensitive fields excluded</span>
           <span class="participant-status"><span class="mini-avatars"><i>NJ</i><i>SK</i><i>AD</i></span><strong>3 voices detected</strong></span>
         </div>
         <div class="live-grid">
@@ -155,13 +163,20 @@
             <div class="screen-context"><span class="eye-icon">◉</span><span><strong>Flow sees:</strong> Patient Profile → Appointments → 20-minute notice</span><span>Cursor on policy banner</span></div>
           </div>
           <aside class="moments-panel">
-            <div class="moments-head"><div><h2>Meeting moments</h2><p>Captured automatically</p></div><button class="icon-button" type="button" data-capture title="Capture this moment">＋</button></div>
+            <div class="moments-head"><div><h2>What the visual note adds</h2><p>Words + exact screen</p></div><button class="icon-button" type="button" data-capture title="Capture this moment">＋</button></div>
             <div class="speaker-card"><div class="speaker-wave"><i></i><i></i><i></i><i></i><i></i><i></i></div><div><strong>Suryansh</strong><small>“Keep the same 20-minute source of truth.”</small></div><span>Now</span></div>
+            <div class="context-link-card">
+              <div><span>WHAT WAS SAID</span><p>“Make this background light yellow and bold the timer.”</p></div>
+              <div><span>EXACT SCREEN</span><p>Patient Profile → 20-minute policy notice</p></div>
+              <div><span>POINTER</span><p>Grace-period banner</p></div>
+              <div class="understood"><span>✦ CLEAR ACTION</span><p><strong>Change the highlighted banner</strong> · Owner: Suryansh<br><small>Screenshot and source quote attached</small></p></div>
+            </div>
+            <div class="moments-subhead">Visual moments</div>
             <div class="moment-list" data-moment-list>
               <button class="moment-item is-current" type="button" data-moment="policy"><span class="moment-thumb policy-thumb"></span><span><strong>Persistent notice</strong><small>00:18 · UI change</small></span><span class="moment-badge decision">CHANGE</span></button>
               <button class="moment-item" type="button" data-moment="timer"><span class="moment-thumb timer-thumb"></span><span><strong>20-minute timer</strong><small>00:12 · Decision</small></span><span class="moment-badge">DECISION</span></button>
               <button class="moment-item" type="button" data-moment="booking"><span class="moment-thumb booking-thumb"></span><span><strong>Booking flow</strong><small>00:06 · 3 screens</small></span></button>
-              <button class="moment-item" type="button" data-moment="mode"><span class="moment-thumb mode-thumb"></span><span><strong>Change-mode rule</strong><small>00:03 · Policy</small></span></button>
+              <button class="moment-item moment-extra" type="button" data-moment="mode"><span class="moment-thumb mode-thumb"></span><span><strong>Change-mode rule</strong><small>00:03 · Policy</small></span></button>
             </div>
             <button class="button button-secondary full-width" type="button" data-capture><span>⌖</span> Capture this moment</button>
           </aside>
@@ -169,27 +184,31 @@
       </section>
 
       <section class="view" data-view-panel="processing" aria-labelledby="processing-title">
-        <div class="center-state"><div class="processing-mark"><span></span><span></span><span></span><span></span><span></span></div><span class="eyebrow">MEETING ENDED</span><h1 id="processing-title">Turning the meeting into work…</h1><p>Linking transcript, visual moments, decisions, and owners.</p><div class="processing-list"><span class="is-done">✓ Transcript analyzed</span><span class="is-done">✓ 8 visual moments organized</span><span class="is-working">◌ Drafting execution package</span></div></div>
+        <div class="center-state"><div class="processing-mark"><span></span><span></span><span></span><span></span><span></span></div><span class="eyebrow">MEETING ENDED</span><h1 id="processing-title">Creating the visual action brief…</h1><p>Linking each important comment to the exact screen it referred to.</p><div class="processing-list"><span class="is-done">✓ Normal meeting note ready</span><span class="is-done">✓ Important screen moments linked</span><span class="is-working">◌ Preparing actions for review</span></div></div>
       </section>
 
       <section class="view" data-view-panel="ended" aria-labelledby="ended-title">
         <div class="ended-wrap">
-          <div class="success-mark">✓</div><span class="eyebrow">READY IN 18 SECONDS</span><h1 id="ended-title">Meeting ended.<br>The work is already moving.</h1>
-          <p>Flow understood the conversation and the Ops App screens you reviewed.</p>
+          <div class="success-mark">✓</div><span class="eyebrow">PROPOSED OUTPUT READY</span><h1 id="ended-title">Meeting ended.<br>The visual action is clear.</h1>
+          <p>Normal Notetaker prepared the notes. Screen Context added the exact screens behind the decisions.</p>
           <div class="meeting-receipt"><div class="receipt-head"><div><h2>Booking Flow Reschedule Review</h2><span>19:59 · 3 speakers · 8 visual moments</span></div><span class="status success">Complete</span></div>
             <div class="receipt-summary"><div><strong>What happened</strong><p>You reviewed four booking states and approved the reschedule release after two visual changes.</p></div><div class="receipt-metric"><strong>3</strong><span>decisions</span></div><div class="receipt-metric"><strong>5</strong><span>actions</span></div></div>
+            <div class="value-layer-grid">
+              <div><span class="layer-label">ALREADY IN NOTETAKER</span><strong>Meeting intelligence</strong><p>Transcript · Speaker detection · Summary<br>3 decisions · 5 participant actions</p></div>
+              <div class="is-new"><span class="layer-label">PROPOSED SCREEN CONTEXT ADD-ON</span><strong>Visual action context</strong><p>Important screenshots · Highlighted components<br>Clear visual action brief</p></div>
+            </div>
             <div class="output-preview-grid">
-              <article><span class="output-icon">▤</span><div><strong>Implementation document</strong><small>Instructions, screenshots, owners</small></div><span>Ready</span></article>
-              <article><span class="output-icon">▶</span><div><strong>55-sec visual recap</strong><small>4 chapters, captions, pointers</small></div><span>Ready</span></article>
-              <article><span class="output-icon">⌘</span><div><strong>Agent execution package</strong><small>Codex / Claude-ready</small></div><span>Ready</span></article>
+              <article><span class="output-icon">▤</span><div><strong>Visual action brief</strong><small>Primary output · screenshots, changes, owners</small></div><span>Ready</span></article>
+              <article><span class="output-icon">▶</span><div><strong>Short visual recap</strong><small>Possible later extension</small></div><span>Future</span></article>
+              <article><span class="output-icon">⌘</span><div><strong>Reviewed agent package</strong><small>Possible later extension</small></div><span>Future</span></article>
             </div>
           </div>
-          <div class="ended-actions"><button class="button button-secondary" type="button" data-open-note>Open meeting note</button><button class="button button-primary button-large" type="button" data-open-workflow>Open workflow <span>→</span></button></div>
+          <div class="ended-actions"><button class="button button-secondary" type="button" data-open-note>Back to Notetaker</button><button class="button button-primary button-large" type="button" data-open-workflow>Open visual action brief <span>→</span></button></div>
         </div>
       </section>
 
       <section class="view" data-view-panel="workflows" aria-labelledby="workflows-title">
-        <div class="page-head workflow-head"><div><span class="eyebrow">SCREEN-AWARE</span><h1 id="workflows-title">Workflows</h1><p>Meetings transformed into visual, executable work.</p></div><div class="workflow-actions"><button class="button button-secondary" type="button" data-inert>Templates</button><button class="button button-primary" type="button" data-new-workflow>＋ New workflow</button></div></div>
+        <div class="page-head workflow-head"><div><span class="eyebrow">FUTURE CONCEPT</span><h1 id="workflows-title">Visual action briefs</h1><p>A possible place to review screen-linked actions from past meetings.</p></div><div class="workflow-actions"><button class="button button-secondary" type="button" data-inert>Templates</button><button class="button button-primary" type="button" data-new-workflow>＋ New visual brief</button></div></div>
         <div class="workflow-stats"><div><strong>3</strong><span>Ready to execute</span></div><div><strong>14</strong><span>Actions created</span></div><div><strong>42m</strong><span>Saved this week</span></div></div>
         <div class="workflow-list-head"><span>Recent workflows</span><div class="search-box">⌕ <input aria-label="Search workflows" placeholder="Search workflows"></div></div>
         <article class="workflow-card featured-workflow" data-open-workflow tabindex="0">
@@ -201,18 +220,31 @@
       </section>
 
       <section class="view" data-view-panel="output" aria-labelledby="output-title">
-        <div class="output-top"><button class="back-button" type="button" data-nav="workflows">← All workflows</button><div class="output-top-actions"><span class="saved-label">✓ Saved</span><button class="button button-secondary" type="button" data-share>Share</button><button class="icon-button" type="button" data-inert>•••</button></div></div>
-        <div class="output-title-row"><div><span class="eyebrow">WORKFLOW · FROM NOTETAKER</span><h1 id="output-title">Booking Flow Reschedule Timer Updates</h1><p>What happened, what needs to change, and everything needed to execute it.</p></div><div class="output-avatars"><span>NJ</span><span>SK</span><span>AD</span></div></div>
-        <div class="output-tabs" role="tablist" aria-label="Workflow outputs">
-          <button class="is-active" type="button" role="tab" aria-selected="true" data-output-tab="document"><span>▤</span> Implementation doc <i>5</i></button>
-          <button type="button" role="tab" aria-selected="false" data-output-tab="video"><span>▶</span> Visual recap <i>0:55</i></button>
-          <button type="button" role="tab" aria-selected="false" data-output-tab="agent"><span>⌘</span> Agent package <i>Ready</i></button>
+        <div class="output-top"><button class="back-button" type="button" data-nav="workflows">← All visual action briefs</button><div class="output-top-actions"><span class="saved-label">✓ Saved</span><button class="button button-secondary" type="button" data-share>Share</button><button class="icon-button" type="button" data-inert>•••</button></div></div>
+        <div class="output-title-row"><div><span class="eyebrow">PROPOSED OUTPUT · SCREEN CONTEXT ON</span><h1 id="output-title">Booking Flow Reschedule Review</h1><p>Normal meeting notes plus the exact screens behind important decisions.</p></div><div class="output-avatars"><span>NJ</span><span>SK</span><span>AD</span></div></div>
+        <div class="output-tabs" role="tablist" aria-label="Meeting note and screen-aware outputs">
+          <button class="is-active" type="button" role="tab" aria-selected="true" data-output-tab="notes"><span>≡</span> Meeting notes <i>Current</i></button>
+          <button type="button" role="tab" aria-selected="false" data-output-tab="document"><span>▤</span> Visual action brief <i>Primary</i></button>
+          <button type="button" role="tab" aria-selected="false" data-output-tab="video"><span>▶</span> Visual recap <i>Future</i></button>
+          <button type="button" role="tab" aria-selected="false" data-output-tab="agent"><span>⌘</span> Agent package <i>Future</i></button>
         </div>
 
-        <div class="output-panel is-active" data-output-panel="document">
+        <div class="output-panel is-active" data-output-panel="notes">
+          <div class="notes-layout">
+            <article class="notes-sheet">
+              <div class="notes-hero"><div><span class="status success">COMPLETE</span><h2>Meeting summary</h2><p>The team reviewed booking, rescheduling, release, and change-mode flows. The current logic is approved for release after two visual updates to the grace-period notice.</p></div><div class="notes-metrics"><span><strong>3</strong> decisions</span><span><strong>5</strong> actions</span><span><strong>3</strong> speakers</span></div></div>
+              <div class="notes-section"><span class="notes-icon">✓</span><div><h3>Decisions</h3><ul><li>Keep one shared 20-minute timer across frontend and backend.</li><li>Rescheduling inside the grace period does not consume a session.</li><li>Release after the persistent notice and copy changes are verified.</li></ul></div></div>
+              <div class="notes-section"><span class="notes-icon">→</span><div><h3>Next steps</h3><ul><li><strong>Suryansh:</strong> Apply the visual treatment across booking and reschedule states.</li><li><strong>Aditi:</strong> Verify Patient App and offsite tick-mark states.</li><li><strong>Naman:</strong> Run regression on release and change-mode flows.</li></ul></div></div>
+              <div class="transcript-preview"><div><span>12:45</span><strong>Suryansh</strong></div><p>“Make this background light yellow and bold the timer. Keep the same 20-minute source of truth.”</p></div>
+            </article>
+            <aside class="screen-added-card"><span class="new-badge">PROPOSED · SCREEN CONTEXT</span><h2>Wispr now knows what “this” meant.</h2><p>The comment is linked to the exact banner, pointer position, and screen state.</p><div class="evidence-mini"><div class="step-shot"><div class="shot-top">Allo Operations · Patient Profile</div><div class="shot-body"><span class="shot-card"></span><span class="shot-banner"><b>20 minutes</b> to undo this change</span><span class="annotation-pin">1</span></div></div></div><div class="added-list"><span>✓ Exact screenshot attached</span><span>✓ Banner highlighted</span><span>✓ Source quote linked</span><span>✓ Owner identified</span></div><button class="button button-primary full-width" type="button" data-open-visual-brief>Open visual action brief →</button></aside>
+          </div>
+        </div>
+
+        <div class="output-panel" data-output-panel="document">
           <div class="doc-layout">
             <article class="document-sheet">
-              <div class="doc-cover"><span class="doc-kicker">IMPLEMENTATION BRIEF · GENERATED BY FLOW</span><h2>Reschedule experience:<br>timer and policy updates</h2><p>Prepared from the Booking Flow Reschedule Review on August 7, 2026.</p><div class="doc-stats"><span><strong>3</strong> decisions</span><span><strong>5</strong> actions</span><span><strong>8</strong> screenshots</span></div></div>
+              <div class="doc-cover"><span class="doc-kicker">PRIMARY PROPOSED OUTPUT · VISUAL ACTION BRIEF</span><h2>Reschedule experience:<br>timer and policy updates</h2><p>Each action shows what was said and the exact screen it referred to.</p><div class="doc-stats"><span><strong>3</strong> decisions</span><span><strong>5</strong> actions</span><span><strong>8</strong> screenshots</span></div></div>
               <section id="doc-summary"><div class="section-number">01</div><div><h3>Executive summary</h3><p>The team approved the current booking and reschedule logic for release. Before launch, make the grace-period notice unmistakable across Ops App, Patient App, and offsite booking.</p><div class="decision-callout"><span>✓</span><p><strong>Primary decision</strong><br>Keep one shared 20-minute timer across frontend and backend. Do not introduce a separate client-side counter.</p><button type="button" data-jump-video="18">Watch 00:18 ↗</button></div></div></section>
               <section id="doc-instructions"><div class="section-number">02</div><div><h3>Visual implementation instructions</h3>
                 <article class="instruction-step" id="doc-persistent"><div class="step-shot large-shot"><div class="shot-top">Allo Operations · Patient Profile</div><div class="shot-body"><span class="shot-card"></span><span class="shot-banner"><b>20 minutes</b> to undo this change</span><span class="annotation-pin">1</span></div></div><div class="step-copy"><div><span class="tag change">UI CHANGE</span><button type="button" data-jump-video="32">12:45 · Watch moment</button></div><h4>Make the persistent notice unmistakable</h4><ol><li>Apply the semantic <code>warning-subtle</code> background.</li><li>Bold only “20 minutes” to preserve hierarchy.</li><li>Keep the supporting line at 14px regular.</li></ol><div class="owner-line"><span class="avatar">SK</span><span><strong>Suryansh</strong><small>Owner · Frontend</small></span><label><input type="checkbox" data-task-check> Mark done</label></div></div></article>
@@ -220,7 +252,7 @@
               </div></section>
               <section id="doc-actions"><div class="section-number">03</div><div class="full-section"><h3>Owners & actionables</h3><div class="action-table"><div class="table-head"><span>Action</span><span>Owner</span><span>Source</span><span>Status</span></div><label><span>Apply notice treatment across booking and reschedule</span><span><i class="avatar">SK</i>Suryansh</span><button data-jump-video="32">12:45 ↗</button><span class="status neutral">To do</span></label><label><span>Verify patient and offsite tick-mark states</span><span><i class="avatar">AD</i>Aditi</span><button data-jump-video="43">16:51 ↗</button><span class="status neutral">To do</span></label><label><span>Run regression on release and change-mode flows</span><span><i class="avatar">NJ</i>Naman</span><button data-jump-video="47">18:22 ↗</button><span class="status success">Ready</span></label></div></div></section>
             </article>
-            <aside class="doc-outline"><span>ON THIS PAGE</span><a class="is-active" href="#doc-summary">Executive summary</a><a href="#doc-instructions">Visual instructions</a><a href="#doc-actions">Owners & actions</a><div class="evidence-card"><span>✦</span><strong>Grounded in evidence</strong><p>Every instruction links back to a transcript moment and captured screen.</p></div></aside>
+            <aside class="doc-outline"><span>ON THIS PAGE</span><a class="is-active" href="#doc-summary">Summary</a><a href="#doc-instructions">Exact screen changes</a><a href="#doc-actions">Owners & actions</a><div class="evidence-card"><span>✦</span><strong>Easy to verify</strong><p>Every action links to the source quote and exact screen.</p></div></aside>
           </div>
         </div>
 
@@ -230,13 +262,13 @@
               <div class="video-stage" data-video-stage><div class="video-app"><div class="video-app-bar"><b>Allo Operations</b><span>Patient Profile</span></div><div class="video-app-body"><span class="video-nav"></span><div><span class="video-profile"></span><span class="video-card"></span><span class="video-banner"><b>20 minutes</b> to undo this change</span></div></div></div><span class="video-pointer" data-video-pointer></span><div class="video-caption" data-video-caption>Make the persistent notice unmistakable.</div><span class="speaker-label">Suryansh · “This needs to be much more obvious.”</span><div class="video-gradient"></div><span class="chapter-label" data-chapter-label>03 · PERSISTENT NOTICE</span></div>
               <div class="video-controls"><button class="control-button" type="button" data-video-play aria-label="Play video">▶</button><span data-video-current>00:32</span><input type="range" min="0" max="55" value="32" data-video-range aria-label="Recap progress"><span>00:55</span><button class="control-button" type="button" data-mute aria-label="Mute">⌕</button><button class="control-button" type="button" data-fullscreen aria-label="Full screen">⛶</button></div>
             </div>
-            <aside class="chapter-panel"><div><h2>Visual recap</h2><p>55 seconds · 4 chapters</p></div><button type="button" data-chapter="4"><span class="chapter-thumb booking-thumb"></span><span><small>00:04</small><strong>Booking flow</strong><em>Open doc §1</em></span></button><button type="button" data-chapter="18"><span class="chapter-thumb timer-thumb"></span><span><small>00:18</small><strong>20-minute rule</strong><em>Open doc §2</em></span></button><button class="is-active" type="button" data-chapter="32"><span class="chapter-thumb policy-thumb"></span><span><small>00:32</small><strong>Persistent notice</strong><em>Open doc §2</em></span></button><button type="button" data-chapter="47"><span class="chapter-thumb owner-thumb"></span><span><small>00:47</small><strong>Owners & next steps</strong><em>Open doc §3</em></span></button><div class="video-link-note">Select any chapter to jump to the matching visual and document section.</div></aside>
+            <aside class="chapter-panel"><div><h2>Possible later extension</h2><p>Short visual recap · 55 seconds</p></div><button type="button" data-chapter="4"><span class="chapter-thumb booking-thumb"></span><span><small>00:04</small><strong>Booking flow</strong><em>Open brief §1</em></span></button><button type="button" data-chapter="18"><span class="chapter-thumb timer-thumb"></span><span><small>00:18</small><strong>20-minute rule</strong><em>Open brief §2</em></span></button><button class="is-active" type="button" data-chapter="32"><span class="chapter-thumb policy-thumb"></span><span><small>00:32</small><strong>Persistent notice</strong><em>Open brief §2</em></span></button><button type="button" data-chapter="47"><span class="chapter-thumb owner-thumb"></span><span><small>00:47</small><strong>Owners & next steps</strong><em>Open brief §3</em></span></button><div class="video-link-note">This recap is a future extension; the visual action brief is the proposed first version.</div></aside>
           </div>
         </div>
 
         <div class="output-panel" data-output-panel="agent">
           <div class="agent-layout">
-            <div class="agent-main"><div class="agent-ready"><span class="agent-logo">⌘</span><div><span class="eyebrow">EXECUTION PACKAGE</span><h2>Ready for Codex or Claude</h2><p>Structured context turns the conversation into a bounded implementation task.</p></div><span class="status success">Validated</span></div>
+            <div class="agent-main"><div class="agent-ready"><span class="agent-logo">⌘</span><div><span class="eyebrow">POSSIBLE LATER EXTENSION</span><h2>Send the reviewed brief to Codex or Claude</h2><p>Only after a person checks the screenshots, task, owner, and expected result.</p></div><span class="status purple">Future</span></div>
               <div class="agent-content"><nav class="agent-outline"><button class="is-active" data-agent-section="brief">Brief</button><button data-agent-section="tasks">Tasks <span>3</span></button><button data-agent-section="evidence">Evidence <span>8</span></button><button data-agent-section="criteria">Acceptance <span>4</span></button><button data-agent-section="dependencies">Dependencies <span>2</span></button></nav><div class="agent-prompt" data-agent-content><div class="prompt-head"><span>workflow.md</span><button type="button" data-copy>Copy</button></div><pre><code># Booking Flow Reschedule Timer Updates
 
 ## Objective
@@ -264,7 +296,7 @@ Update the booking and rescheduling experience shown in the attached evidence.
 - Activity mapping must land before communications are enabled.</code></pre></div></div>
               <div class="attachment-strip"><span><b>8</b> annotated screenshots</span><span><b>497</b> transcript moments</span><span><b>3</b> linked decisions</span><span><b>4</b> acceptance criteria</span></div>
             </div>
-            <aside class="agent-actions"><div class="action-card primary-action"><span class="app-badge">C</span><h3>Open in Codex</h3><p>Start a task with the prompt, evidence, and acceptance criteria attached.</p><button class="button button-primary full-width" type="button" data-open-codex>Open prompt <span>↗</span></button></div><div class="action-card"><h3>Use elsewhere</h3><button class="button button-secondary full-width" type="button" data-copy>Copy agent prompt</button><button class="button button-secondary full-width" type="button" data-download>Download package</button></div><div class="action-card automation-card"><span>✦</span><h3>Make it repeatable</h3><p>Turn this workflow into an automation for future product reviews.</p><button class="text-button" type="button" data-automation>Draft automation →</button></div></aside>
+            <aside class="agent-actions"><div class="action-card primary-action"><span class="app-badge">C</span><h3>Open in Codex</h3><p>Review the bounded task before sending any work to an agent.</p><label class="agent-field">Project<select aria-label="Choose project"><option>allo-ops-web</option><option>patient-app</option><option>Choose later</option></select></label><div class="approval-note">⌁ Nothing runs without your approval.</div><button class="button button-primary full-width" type="button" data-open-codex>Review prompt <span>↗</span></button></div><div class="action-card"><h3>Use elsewhere</h3><button class="button button-secondary full-width" type="button" data-copy>Copy agent prompt</button><button class="button button-secondary full-width" type="button" data-download>Download package</button></div><div class="action-card automation-card"><span>✦</span><h3>Make it repeatable</h3><p>Turn this workflow into an automation for future product reviews.</p><button class="text-button" type="button" data-automation>Draft automation →</button></div></aside>
           </div>
         </div>
       </section>

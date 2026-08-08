@@ -1,24 +1,32 @@
-# Wispr Flow — Screen-aware Workflows concept
+# Wispr Notetaker + Screen Context
 
-An independent product review and interactive concept exploring the layer Wispr Flow could build above its recently launched Notetaker.
+An independent product review and interactive concept for linking meeting comments to the exact screen being discussed.
 
 > This is an independent concept and is not affiliated with, endorsed by, or produced by Wispr Flow.
 
 ## Open the concept
 
 - [Interactive product mock](https://bnamanjain.github.io/wispr-flow-screen-aware-workflows-concept/)
+- [Plain-English product proposal](SCREEN_CONTEXT_PRODUCT_PROPOSAL.md)
+- [Review and product argument](REVIEW.md)
+
+The prototype and proposal above describe the recommended first version. These optional materials explore a broader, longer-term direction:
+
 - [79-second narrated future concept](https://bnamanjain.github.io/wispr-flow-screen-aware-workflows-concept/video-output/wispr-flow-future-concept.mp4)
-- [Full-resolution readable storyboard](https://bnamanjain.github.io/wispr-flow-screen-aware-workflows-concept/video-output/storyboard-readable.html)
-- [Product vision](video-output/PRODUCT_VISION.md)
-- [The 1/5 review and product argument](REVIEW.md)
+- [Full-resolution future storyboard](https://bnamanjain.github.io/wispr-flow-screen-aware-workflows-concept/video-output/storyboard-readable.html)
+- [Long-term product vision](video-output/PRODUCT_VISION.md)
 
 ## The idea
 
 Wispr Notetaker already captures meeting audio and produces transcripts, summaries, action items, speaker identification, and meeting insights. Its MCP connection makes meeting notes available to AI tools, but that connection is currently read-only.
 
-This concept asks what comes next: what if Flow could understand not only what was said, but what was shown, what changed, who owns it, and what an execution agent needs to finish the work?
+This concept asks one simple question: when someone says “change this” while sharing a screen, can Wispr save the exact screen and component they meant?
 
-**Conversation + screen state + pointer + decisions → grounded work package → agent execution → verification**
+**Today:** meeting audio → transcript, summary, and actions
+
+**Proposed:** important comment + exact screen + pointer → clear visual action brief
+
+The visual action brief is the proposed first version. A short recap and a reviewed agent package are shown only as possible later extensions.
 
 ## Run locally
 
@@ -41,9 +49,8 @@ Then visit `http://localhost:4173`.
 2. Review microphone, system-audio, and screen-context access.
 3. Choose a capture source and confirm participant consent.
 4. During the live meeting, pause/resume sources, select captured moments, or capture one manually.
-5. End the meeting and watch Flow assemble the outputs.
-6. Open the workflow and explore the implementation document, annotated visual recap, and agent package.
-7. In the agent package, copy the prompt, download it, open it in Codex, or draft an automation.
+5. End the meeting and review the visual action brief.
+6. Optionally explore the short recap and agent package, which are clearly labelled as future extensions.
 
 The mock is fully responsive and contains no third-party runtime dependencies.
 

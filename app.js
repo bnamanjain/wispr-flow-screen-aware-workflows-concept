@@ -192,6 +192,10 @@
     document.querySelectorAll('[data-output-panel]').forEach(panel => panel.classList.toggle('is-active', panel.dataset.outputPanel === name));
   };
   outputTabs.forEach(tab => tab.addEventListener('click', () => selectOutput(tab.dataset.outputTab)));
+  document.querySelector('[data-open-visual-brief]').addEventListener('click', () => {
+    selectOutput('document');
+    window.scrollTo({ top: 0, behavior: reducedMotion ? 'auto' : 'smooth' });
+  });
 
   document.querySelectorAll('[data-task-check]').forEach(check => check.addEventListener('change', () => showToast(check.checked ? 'Action marked complete' : 'Action reopened')));
   document.querySelector('[data-share]').addEventListener('click', () => showToast('Private share link copied'));

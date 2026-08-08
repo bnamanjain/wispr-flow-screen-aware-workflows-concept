@@ -1,42 +1,60 @@
-# I rate Wispr Flow Notetaker 1/5
+# Wispr Notetaker remembers the meeting. The missing layer is the screen.
 
-More precisely: **1/5 for turning a meeting into completed work.**
+## What happens today
 
-That is not a verdict on transcription quality. It is a critique of where the product currently stops.
+Wispr Notetaker listens to a meeting and produces a transcript, summary, action items, speaker information, and meeting insights. This is useful when the meaning of the conversation is contained in the words.
 
-Wispr Flow has built a strong capture layer: transcription, summaries, speaker identification, action items, meeting insights, cloud-synced notes, and a read-only MCP connection that lets AI tools search those notes. Those are useful capabilities, but they still leave the user with a record of the meeting rather than the finished work.
+The separate Wispr Flow bar, opened with the Fn key, helps a user dictate into applications. It is not the screen-context feature proposed here.
 
-The gap is especially visible in product and operations reviews. The important context is often not in the transcript:
+## What gets lost
 
-- which screen and product state was being discussed;
-- where the cursor was pointing;
-- which visual treatment was approved;
-- how that decision relates to an existing policy or earlier meeting;
-- who owns the change;
-- what an execution agent should modify;
-- how the result will be verified.
+In a product or operations review, someone often points at a shared screen and says something like:
 
-## The layer above the Notetaker
+> “Move this message below the status and make the clinic filter easier to find.”
 
-The proposed layer is **Screen-aware Workflows**.
+The transcript saves the sentence, but not which message, status, filter, or screen the speaker meant. Someone still has to reconstruct the instruction after the meeting.
 
-With explicit consent and source-level capture controls, Flow links conversation to the selected screen, cursor position, speaker, and timestamp. When the meeting ends, it creates three grounded outputs:
+## The proposal
 
-1. An implementation document containing decisions, visual instructions, owners, and links to source evidence.
-2. A short visual recap that communicates the approved changes without replaying the full meeting.
-3. A bounded agent package containing the objective, tasks, screenshots, dependencies, and acceptance criteria.
+Add an optional **Screen Context** mode to Notetaker. With explicit consent, it connects an important meeting comment to:
 
-The package can then move into Codex, Linear, Jira, Docs, Slack, or an internal tool. After approval, an agent executes the work and returns with changed screens, test results, unresolved questions, and links to the meeting moments that caused the change.
+- a screenshot of the selected window;
+- the exact area or component being discussed;
+- the speaker and timestamp; and
+- the decision, owner, and requested change.
 
-The product loop becomes:
+## What the first version should produce
 
-**Observe → Understand → Package → Execute → Verify → Remember**
+The first output should be one simple **visual action brief**. Each action contains the instruction, relevant screenshot, highlighted area, owner, and a link back to the meeting moment.
 
-That is the opportunity: not a larger archive of meetings, but a shared visual memory that converts conversation into accountable, grounded progress.
+This is the complete first proposal:
 
-## Why this is a natural extension for Wispr Flow
+**meeting comment + exact screen + pointer → visual action brief**
 
-Wispr already owns the voice interface, meeting capture, optional contextual awareness, synchronized notes, and the bridge to external AI tools. Moving from read-only meeting memory to approval-gated execution is a coherent next step rather than a separate product.
+## What can come later
+
+After the visual brief proves useful and trustworthy, Wispr could add:
+
+1. a short visual recap for people who missed the meeting; and
+2. a reviewed package that an execution agent can use in Codex, Linear, Jira, Docs, or another work tool.
+
+Those are future extensions, not requirements for the first version.
+
+## Why it matters
+
+Notetaker already preserves what people said. Screen Context would preserve what they meant when the meaning depends on a shared screen. The intended result is less clarification after meetings and faster movement from a spoken decision to a clear task.
+
+## Safety boundary
+
+- Screen Context is optional, source-specific, visible, and pausable.
+- Participants are informed before visual context is captured.
+- Sensitive areas can be excluded or redacted.
+- Every generated action remains traceable to its transcript and screenshot.
+- No external action is executed without review and approval.
+
+## Scope note
+
+This is an independent product proposal. It does not claim that Wispr currently offers Screen Context, visual action briefs, or agent execution.
 
 ## Sources
 

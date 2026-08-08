@@ -1,45 +1,44 @@
-# Wispr Flow — Screen-aware Workflows
+# Wispr Notetaker + Screen Context — long-term vision
 
-## What the current mock demonstrates
+This document and the accompanying video explore where the concept could go after the first version. They are not a description of current Wispr functionality or the proposed V1 scope.
 
-The mock starts with a familiar meeting notetaker, then adds a screen-aware workflow layer:
+## The foundation
 
-1. The user starts the notetaker and explicitly chooses microphone, system audio, and screen-context permissions.
-2. The user selects the exact screen or window Flow may observe and confirms that participants were informed.
-3. During the meeting, Flow links transcript moments to the visible application, cursor position, UI state, and speaker.
-4. Flow automatically captures decision-worthy visual moments, while the user can pause a source or capture a moment manually.
-5. When the meeting ends, Flow converts the evidence into three connected outputs:
-   - an implementation document with decisions, screenshots, owners, and source links;
-   - a short visual recap with chapters, captions, and pointers;
-   - an agent execution package with context, tasks, evidence, dependencies, and acceptance criteria.
-6. The package can be copied, downloaded, opened in Codex, or turned into a reusable automation.
+**Today:** Wispr Notetaker turns meeting audio into a transcript, summary, and action items.
 
-## The product thesis
+**Missing context:** when a person says “change this” while presenting, the notes do not preserve the exact screen or component they meant.
 
-A normal notetaker remembers what people said. This layer understands what they were looking at, what changed, why it changed, who owns it, and what “done” should mean.
+**Proposed V1:** an optional Screen Context mode links the comment to a screenshot and pointer, then creates a visual action brief.
 
-The product is therefore not another meeting archive. It is a bridge from conversation to execution:
+## V1 output: visual action brief
 
-**conversation + screen state + pointer + decisions → grounded work package → agent execution**
+The first version should create one clear output containing:
 
-## Future direction
+- the requested change in plain language;
+- the relevant screenshot and highlighted component;
+- the speaker, timestamp, and source evidence; and
+- the owner and acceptance criteria, when mentioned.
 
-The next layer should close the loop instead of stopping at task creation:
+The core flow is:
 
-1. Recognize recurring meeting types and apply purpose-built workflow templates.
-2. Build a persistent visual memory of the product, including screens, policies, prior decisions, and owners.
-3. Draft work in the destination system: Codex, Linear, Jira, Docs, Slack, or an internal operations tool.
-4. Ask for approval at the right boundary, then let an agent execute bounded changes.
-5. Return with evidence: changed screens, test results, unresolved questions, and links back to the original meeting moment.
-6. Learn from corrections so future meetings produce cleaner tasks and fewer clarification loops.
+**meeting comment + exact screen + pointer → visual action brief**
 
-The long-term loop is:
+## Later extensions shown in the video
 
-**Observe → Understand → Package → Execute → Verify → Remember**
+Once that first workflow is accurate and trusted, two additional outputs could be explored:
+
+1. **Visual recap:** a short, chaptered summary for people who missed the meeting.
+2. **Reviewed agent package:** approved context, tasks, evidence, and acceptance criteria prepared for Codex, Linear, Jira, Docs, or another work tool.
+
+An agent could eventually execute a bounded, approved task and return changed screens, tests, and unresolved questions. This is the long-term direction, not the initial product recommendation.
+
+## Long-term loop
+
+**Observe → Understand → Package → Review → Execute → Verify**
 
 ## Guardrails
 
 - Screen capture is explicit, source-specific, visible, and pausable.
-- Every generated instruction remains traceable to transcript and visual evidence.
-- Execution is approval-gated and bounded by acceptance criteria.
-- Sensitive areas can be excluded or redacted before evidence is stored or shared.
+- Every instruction is traceable to transcript and visual evidence.
+- Sensitive areas can be excluded or redacted.
+- Execution is always reviewed, approved, and bounded.
