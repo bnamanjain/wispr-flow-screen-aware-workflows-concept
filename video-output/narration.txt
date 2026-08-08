@@ -1,0 +1,17 @@
+Today, Wispr Flow is a notetaker. The mock asks a bigger question: what if the meeting itself could become executable work?
+
+The user chooses exactly what Flow can hear and see. Screen context is explicit, source-specific, visible, and pausable.
+
+During a product review, Flow links each statement to the screen, UI state, cursor position, speaker, and moment in time. That creates evidence, not just a transcript.
+
+When the meeting ends, Flow assembles the work. Decisions become a structured implementation brief. Visual changes stay connected to annotated screens, owners, and the original discussion.
+
+A short visual recap lets collaborators understand the change without replaying an hour-long call.
+
+The same evidence becomes an agent-ready package: objective, tasks, dependencies, screenshots, and acceptance criteria—ready for Codex or another execution system.
+
+The future layer goes further. Flow recognizes the meeting type, drafts work in the destination tool, asks for approval at the right boundary, lets an agent execute, and returns with changed screens, test results, and unresolved questions.
+
+The loop is not record, transcribe, and forget. It is observe, understand, package, execute, verify, and remember.
+
+That is the product above the notetaker: a shared visual memory that turns discussion into accountable, grounded progress.

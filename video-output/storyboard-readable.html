@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Wispr Flow — Future Concept Storyboard</title>
+  <style>
+    :root { color-scheme: dark; font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #11110f; color: #f3f0e8; }
+    header { max-width: 1500px; margin: auto; padding: 64px 48px 36px; }
+    header span { color: #bba1ff; font-size: 13px; font-weight: 800; letter-spacing: .16em; }
+    h1 { margin: 14px 0 12px; font: 700 52px/1.05 Georgia, serif; }
+    header p { max-width: 820px; color: #b8b4aa; font-size: 19px; line-height: 1.55; }
+    main { max-width: 1500px; margin: auto; padding: 0 48px 80px; display: grid; gap: 52px; }
+    article { background: #1b1b18; border: 1px solid #33322c; border-radius: 20px; overflow: hidden; box-shadow: 0 24px 70px rgba(0,0,0,.28); }
+    .copy { display: grid; grid-template-columns: 72px 1fr; gap: 22px; padding: 28px 32px; align-items: start; }
+    .number { width: 52px; height: 52px; display: grid; place-items: center; border-radius: 14px; background: #33274a; color: #cbb5ff; font-weight: 800; }
+    h2 { margin: 0 0 8px; font-size: 26px; }
+    article p { margin: 0; color: #aaa69d; font-size: 17px; line-height: 1.5; }
+    img { display: block; width: 100%; height: auto; background: #171714; }
+    @media (max-width: 720px) {
+      header, main { padding-left: 18px; padding-right: 18px; }
+      h1 { font-size: 38px; }
+      .copy { grid-template-columns: 48px 1fr; padding: 22px; }
+      .number { width: 42px; height: 42px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <span>WISPR FLOW · SCREEN-AWARE WORKFLOWS</span>
+    <h1>Future concept storyboard</h1>
+    <p>How the product moves from meeting memory to a grounded execution and verification layer above the notetaker.</p>
+  </header>
+  <main>
+    <article><div class="copy"><div class="number">01</div><div><h2>Meeting memory becomes executable work</h2><p>The familiar notetaker is the entry point, with screen context available for product and operations reviews.</p></div></div><img src="frames/01-notetaker.png" alt="Notetaker home screen"></article>
+    <article><div class="copy"><div class="number">02</div><div><h2>Explicit context permissions</h2><p>The user controls conversation, system audio and screen context independently.</p></div></div><img src="frames/02-context-permission.png" alt="Context permission screen"></article>
+    <article><div class="copy"><div class="number">03</div><div><h2>Source-specific capture</h2><p>Flow observes only the selected display, window or browser tab, after participant consent.</p></div></div><img src="frames/03-screen-source.png" alt="Screen source selection"></article>
+    <article><div class="copy"><div class="number">04</div><div><h2>Conversation becomes visual evidence</h2><p>Transcript, speaker, cursor position, screen state and timestamp are linked into decision-worthy moments.</p></div></div><img src="frames/04-live-context.png" alt="Live screen-aware meeting"></article>
+    <article><div class="copy"><div class="number">05</div><div><h2>The meeting ends; the workflow starts</h2><p>Flow summarizes decisions and prepares an implementation document, visual recap and agent package.</p></div></div><img src="frames/05-work-ready.png" alt="Completed workflow receipt"></article>
+    <article><div class="copy"><div class="number">06</div><div><h2>Grounded implementation brief</h2><p>Decisions, owners, instructions and screenshots remain connected to their source evidence.</p></div></div><img src="frames/06-implementation-doc.png" alt="Generated implementation document"></article>
+    <article><div class="copy"><div class="number">07</div><div><h2>Visual recap</h2><p>A chaptered recap communicates the change without replaying the full meeting.</p></div></div><img src="frames/07-visual-recap.png" alt="Visual recap player"></article>
+    <article><div class="copy"><div class="number">08</div><div><h2>Agent-ready execution package</h2><p>Objective, tasks, evidence, dependencies and acceptance criteria form a bounded handoff to Codex or another agent.</p></div></div><img src="frames/08-agent-package.png" alt="Agent execution package"></article>
+    <article><div class="copy"><div class="number">09</div><div><h2>Future automation and verification loop</h2><p>Meeting type recognition, approval gates, execution and returned evidence close the loop: observe, understand, execute, verify and remember.</p></div></div><img src="frames/09-automation-layer.png" alt="Automation draft"></article>
+  </main>
+</body>
+</html>
