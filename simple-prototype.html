@@ -1,0 +1,937 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A simpler interactive proposal for adding optional screen context to Wispr Notetaker.">
+  <title>Wispr Notetaker + Screen Context — Simple Prototype</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%231b1917'/%3E%3Cpath d='M14 38V22h7l5 9 6-14 7 14 5-9h7v16h-7v-7l-5 11h-6l-6-11v7z' fill='%23c8ff5c'/%3E%3C/svg%3E">
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #1d1b18;
+      --muted: #6f6b65;
+      --line: #dfdcd6;
+      --soft-line: #ebe8e2;
+      --paper: #fbfaf7;
+      --card: #ffffff;
+      --lime: #caff65;
+      --lime-strong: #9be82d;
+      --lime-soft: #f1ffd8;
+      --purple: #7857d8;
+      --purple-soft: #f1ecff;
+      --coral: #ff7d66;
+      --coral-soft: #fff0ec;
+      --green: #19764a;
+      --green-soft: #e8f7ef;
+      --shadow: 0 24px 70px rgba(38, 32, 22, 0.12);
+      --radius: 22px;
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      min-width: 320px;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 7% 0%, rgba(202, 255, 101, 0.25), transparent 24rem),
+        radial-gradient(circle at 94% 8%, rgba(120, 87, 216, 0.13), transparent 28rem),
+        var(--paper);
+      font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button, textarea, select { font: inherit; }
+    button { color: inherit; }
+
+    .app-shell { min-height: 100vh; }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      min-height: 72px;
+      padding: 13px clamp(18px, 4vw, 64px);
+      border-bottom: 1px solid rgba(223, 220, 214, 0.9);
+      background: rgba(251, 250, 247, 0.88);
+      backdrop-filter: blur(18px);
+    }
+
+    .brand { display: flex; align-items: center; gap: 11px; }
+    .brand-mark {
+      display: grid;
+      grid-template-columns: repeat(5, 4px);
+      align-items: center;
+      gap: 2px;
+      width: 32px;
+      height: 32px;
+      padding: 6px;
+      border-radius: 9px;
+      background: var(--ink);
+    }
+    .brand-mark i { display: block; border-radius: 5px; background: var(--lime); }
+    .brand-mark i:nth-child(1), .brand-mark i:nth-child(5) { height: 10px; }
+    .brand-mark i:nth-child(2), .brand-mark i:nth-child(4) { height: 18px; }
+    .brand-mark i:nth-child(3) { height: 13px; }
+    .brand strong { display: block; font-size: 14px; line-height: 1.15; }
+    .brand small { color: var(--muted); font-size: 11px; }
+
+    .prototype-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 8px 11px;
+      border: 1px solid #d8cff7;
+      border-radius: 999px;
+      color: #5d43b0;
+      background: var(--purple-soft);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+    }
+
+    .prototype-label::before {
+      content: "";
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--purple);
+    }
+
+    .reset-button {
+      padding: 9px 12px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: var(--card);
+      cursor: pointer;
+      font-size: 12px;
+      font-weight: 750;
+    }
+
+    .progress-wrap {
+      width: min(1080px, calc(100% - 36px));
+      margin: 28px auto 0;
+    }
+
+    .progress-summary {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .progress-summary strong { color: var(--ink); }
+
+    .progress {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 7px;
+    }
+
+    .progress button {
+      position: relative;
+      min-width: 0;
+      padding: 11px 10px 12px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      color: #8a857e;
+      background: rgba(255,255,255,.68);
+      cursor: default;
+      text-align: left;
+      transition: border-color .2s ease, background .2s ease, color .2s ease;
+    }
+
+    .progress button::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 100%;
+      bottom: 0;
+      height: 3px;
+      background: var(--ink);
+      transition: right .28s ease;
+    }
+
+    .progress button span { display: block; font-size: 9px; font-weight: 800; letter-spacing: .1em; }
+    .progress button strong { display: block; margin-top: 3px; overflow: hidden; font-size: 12px; text-overflow: ellipsis; white-space: nowrap; }
+    .progress button.is-available { color: var(--ink); cursor: pointer; }
+    .progress button.is-complete { color: var(--green); background: var(--green-soft); border-color: #bde0cd; cursor: pointer; }
+    .progress button.is-active { color: var(--ink); background: var(--card); border-color: var(--ink); box-shadow: 0 9px 28px rgba(31, 27, 20, .08); }
+    .progress button.is-active::after { right: 0; }
+
+    main {
+      width: min(1180px, calc(100% - 36px));
+      margin: 20px auto 60px;
+    }
+
+    .step { display: none; animation: reveal .32s ease both; }
+    .step.is-active { display: block; }
+
+    @keyframes reveal {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .stage-grid {
+      display: grid;
+      grid-template-columns: minmax(260px, .72fr) minmax(0, 1.6fr);
+      gap: clamp(24px, 5vw, 74px);
+      align-items: center;
+      min-height: 650px;
+      padding: clamp(28px, 5vw, 66px) 0;
+    }
+
+    .stage-copy { align-self: center; }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 15px;
+      color: var(--green);
+      font-size: 11px;
+      font-weight: 850;
+      letter-spacing: .11em;
+      text-transform: uppercase;
+    }
+
+    .eyebrow::before { content: ""; width: 22px; height: 2px; background: currentColor; }
+
+    h1, h2, h3, p { margin-top: 0; }
+    h1, .stage-copy h2 {
+      margin-bottom: 18px;
+      font-size: clamp(38px, 5vw, 66px);
+      line-height: .98;
+      letter-spacing: -.055em;
+    }
+
+    .stage-copy > p {
+      max-width: 540px;
+      color: var(--muted);
+      font-size: clamp(16px, 1.8vw, 20px);
+      line-height: 1.55;
+    }
+
+    .plain-equation {
+      display: grid;
+      gap: 8px;
+      margin: 28px 0;
+      padding: 18px;
+      border-left: 4px solid var(--lime-strong);
+      background: var(--lime-soft);
+    }
+
+    .plain-equation span { color: var(--green); font-size: 10px; font-weight: 850; letter-spacing: .08em; text-transform: uppercase; }
+    .plain-equation strong { font-size: 16px; line-height: 1.45; }
+
+    .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 28px; }
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      min-height: 44px;
+      padding: 11px 16px;
+      border: 1px solid var(--ink);
+      border-radius: 11px;
+      background: var(--ink);
+      color: #fff;
+      cursor: pointer;
+      font-weight: 800;
+      transition: transform .18s ease, opacity .18s ease, background .18s ease;
+    }
+
+    .button:hover { transform: translateY(-1px); }
+    .button.secondary { color: var(--ink); background: var(--card); border-color: var(--line); }
+    .button.lime { color: var(--ink); background: var(--lime); border-color: #a7d64c; }
+    .button:disabled { cursor: not-allowed; opacity: .42; transform: none; }
+
+    .demo-window {
+      overflow: hidden;
+      border: 1px solid #d6d1c9;
+      border-radius: var(--radius);
+      background: var(--card);
+      box-shadow: var(--shadow);
+    }
+
+    .window-bar {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 43px;
+      padding: 0 16px;
+      border-bottom: 1px solid var(--soft-line);
+      background: #f3f1ed;
+    }
+
+    .window-bar i { width: 8px; height: 8px; border-radius: 50%; background: #ccc7bf; }
+    .window-bar strong { margin-left: 8px; font-size: 11px; }
+    .window-bar span { margin-left: auto; color: var(--muted); font-size: 10px; }
+
+    .notetaker-layout { display: grid; grid-template-columns: 58% 42%; min-height: 490px; }
+    .transcript-panel { padding: 25px; border-right: 1px solid var(--soft-line); }
+    .note-panel { padding: 25px; background: #faf9f6; }
+    .meeting-meta { display: flex; align-items: center; gap: 8px; color: var(--muted); font-size: 10px; }
+    .live-dot { width: 7px; height: 7px; border-radius: 50%; background: #ee5a4d; box-shadow: 0 0 0 4px #ffedea; }
+    .transcript-panel h3 { margin: 12px 0 5px; font-size: 21px; letter-spacing: -.03em; }
+    .transcript-panel > p, .note-panel > p { color: var(--muted); font-size: 12px; line-height: 1.5; }
+    .transcript-list { display: grid; gap: 16px; margin-top: 27px; }
+    .transcript-line { display: grid; grid-template-columns: 38px 1fr; gap: 10px; }
+    .transcript-line time { padding-top: 3px; color: #9b958d; font-size: 10px; }
+    .transcript-line strong { display: block; margin-bottom: 4px; font-size: 11px; }
+    .transcript-line p { margin: 0; color: #4c4944; font-size: 12px; line-height: 1.5; }
+    .transcript-line.focus p { padding: 12px; border: 1px solid #ffd2c9; border-radius: 9px; background: var(--coral-soft); color: var(--ink); font-weight: 700; }
+
+    .panel-label { color: var(--green); font-size: 9px; font-weight: 850; letter-spacing: .1em; text-transform: uppercase; }
+    .summary-box { margin-top: 14px; padding: 15px; border: 1px solid var(--line); border-radius: 12px; background: var(--card); }
+    .summary-box strong { display: block; margin-bottom: 7px; font-size: 12px; }
+    .summary-box p { margin: 0; color: var(--muted); font-size: 11px; line-height: 1.55; }
+    .action-row { display: flex; gap: 9px; align-items: flex-start; margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--soft-line); }
+    .action-row::before { content: ""; flex: 0 0 auto; width: 13px; height: 13px; margin-top: 2px; border: 1px solid #aaa49b; border-radius: 4px; }
+    .action-row span { font-size: 11px; line-height: 1.45; }
+    .missing-reference { margin-top: 20px; padding: 13px; border: 1px dashed var(--coral); border-radius: 11px; background: var(--coral-soft); }
+    .missing-reference span { color: #ad3f30; font-size: 9px; font-weight: 850; letter-spacing: .07em; text-transform: uppercase; }
+    .missing-reference strong { display: block; margin-top: 5px; font-size: 12px; }
+
+    .gap-window { padding: clamp(22px, 4vw, 38px); }
+    .quote-card { padding: 24px; border: 1px solid var(--line); border-radius: 16px; background: #faf9f6; }
+    .quote-card span { color: var(--muted); font-size: 10px; font-weight: 750; text-transform: uppercase; }
+    .quote-card blockquote { margin: 14px 0 0; font-size: clamp(20px, 3vw, 30px); font-weight: 800; line-height: 1.25; letter-spacing: -.035em; }
+    .knowledge-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 14px; }
+    .knowledge-card { min-height: 190px; padding: 20px; border: 1px solid var(--line); border-radius: 15px; }
+    .knowledge-card.knows { background: var(--green-soft); border-color: #bfe1cf; }
+    .knowledge-card.missing { background: var(--coral-soft); border-color: #f1c1b8; }
+    .knowledge-card span { font-size: 9px; font-weight: 850; letter-spacing: .08em; text-transform: uppercase; }
+    .knowledge-card h3 { margin: 10px 0 14px; font-size: 19px; }
+    .knowledge-card ul { display: grid; gap: 9px; margin: 0; padding: 0; list-style: none; color: var(--muted); font-size: 11px; }
+    .knowledge-card li::before { content: "✓"; margin-right: 7px; color: var(--green); font-weight: 900; }
+    .knowledge-card.missing li::before { content: "?"; color: #c04b3a; }
+    .rework-line { margin-top: 14px; padding: 15px; border: 1px solid var(--soft-line); border-radius: 12px; color: var(--muted); background: #fff; font-size: 11px; line-height: 1.5; }
+    .rework-line strong { color: var(--ink); }
+
+    .permission-window { padding: clamp(22px, 4vw, 36px); }
+    .baseline-strip { display: flex; align-items: center; gap: 12px; padding: 14px; border: 1px solid #bfdfce; border-radius: 13px; background: var(--green-soft); }
+    .checkmark { display: grid; place-items: center; flex: 0 0 auto; width: 28px; height: 28px; border-radius: 50%; color: #fff; background: var(--green); font-weight: 900; }
+    .baseline-strip strong, .baseline-strip small { display: block; }
+    .baseline-strip strong { font-size: 12px; }
+    .baseline-strip small { margin-top: 3px; color: var(--green); font-size: 10px; }
+    .active-pill { margin-left: auto; padding: 5px 8px; border-radius: 999px; color: var(--green); background: #fff; font-size: 9px; font-weight: 850; }
+
+    .context-toggle {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      margin: 13px 0;
+      padding: 16px;
+      border: 1px solid #d7cdf8;
+      border-radius: 14px;
+      background: var(--purple-soft);
+      cursor: pointer;
+    }
+    .context-toggle input { position: absolute; opacity: 0; pointer-events: none; }
+    .context-toggle strong, .context-toggle small { display: block; }
+    .context-toggle strong { font-size: 12px; }
+    .context-toggle small { margin-top: 4px; color: #67569c; font-size: 10px; line-height: 1.45; }
+    .switch { position: relative; flex: 0 0 auto; width: 42px; height: 24px; margin-left: auto; border-radius: 999px; background: #aaa2bc; transition: background .2s ease; }
+    .switch::after { content: ""; position: absolute; top: 3px; left: 3px; width: 18px; height: 18px; border-radius: 50%; background: #fff; box-shadow: 0 1px 4px rgba(0,0,0,.18); transition: transform .2s ease; }
+    .context-toggle input:checked + .switch { background: var(--purple); }
+    .context-toggle input:checked + .switch::after { transform: translateX(18px); }
+
+    .source-label { display: block; margin: 22px 0 9px; font-size: 10px; font-weight: 850; letter-spacing: .07em; text-transform: uppercase; }
+    .source-options { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+    .source-option { padding: 10px; border: 1px solid var(--line); border-radius: 12px; background: #fff; cursor: pointer; text-align: left; }
+    .source-option.is-selected { border-color: var(--purple); box-shadow: inset 0 0 0 1px var(--purple); background: #fbf9ff; }
+    .source-preview { position: relative; height: 76px; margin-bottom: 9px; overflow: hidden; border-radius: 7px; background: #ece9e3; }
+    .source-preview::before, .source-preview::after { content: ""; position: absolute; border-radius: 4px; background: #d0cbc2; }
+    .source-preview::before { left: 9px; right: 9px; top: 10px; height: 16px; }
+    .source-preview::after { left: 9px; width: 48%; top: 33px; bottom: 9px; }
+    .source-option:nth-child(2) .source-preview::after { left: 28%; right: 12%; width: auto; background: #c9c2e8; }
+    .source-option:nth-child(3) .source-preview::after { left: 12%; right: 12%; width: auto; background: #d8e9cc; }
+    .source-option strong, .source-option small { display: block; }
+    .source-option strong { font-size: 11px; }
+    .source-option small { margin-top: 3px; color: var(--muted); font-size: 9px; }
+
+    .consent-row { display: flex; align-items: flex-start; gap: 10px; margin-top: 17px; padding: 13px; border-top: 1px solid var(--soft-line); cursor: pointer; }
+    .consent-row input { margin-top: 2px; accent-color: var(--purple); }
+    .consent-row strong, .consent-row small { display: block; }
+    .consent-row strong { font-size: 11px; }
+    .consent-row small { margin-top: 4px; color: var(--muted); font-size: 10px; line-height: 1.4; }
+
+    .live-window { min-height: 570px; background: #181715; color: #f8f6f1; }
+    .live-window .window-bar { border-color: #33312d; background: #23211e; }
+    .live-window .window-bar i { background: #5a5650; }
+    .live-window .window-bar span { color: #aaa49b; }
+    .live-header { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 16px 20px; border-bottom: 1px solid #302e2a; }
+    .live-header strong { display: block; font-size: 13px; }
+    .live-header small { color: #aaa49b; font-size: 10px; }
+    .recording-pill { display: inline-flex; align-items: center; gap: 7px; padding: 7px 9px; border-radius: 999px; color: #d4ff82; background: #28331c; font-size: 9px; font-weight: 850; }
+
+    .live-body { display: grid; grid-template-columns: minmax(170px, 31%) 1fr; min-height: 480px; }
+    .meeting-rail { padding: 18px; border-right: 1px solid #302e2a; background: #201f1c; }
+    .participant-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
+    .participant { display: grid; place-items: center; aspect-ratio: 1.35; border-radius: 8px; color: #ded8cf; background: #34312c; font-size: 13px; font-weight: 800; }
+    .participant:first-child { background: #4b4167; }
+    .live-quote { margin-top: 16px; padding: 13px; border-left: 3px solid var(--lime); color: #ddd7ce; background: #2a2824; font-size: 11px; line-height: 1.5; }
+    .live-quote strong { display: block; margin-bottom: 4px; color: var(--lime); font-size: 9px; text-transform: uppercase; }
+
+    .shared-screen { position: relative; padding: 18px; overflow: hidden; background: #f4f3ef; color: var(--ink); }
+    .screen-browser { height: 100%; min-height: 430px; overflow: hidden; border: 1px solid #d8d5ce; border-radius: 12px; background: #fff; box-shadow: 0 18px 40px rgba(0,0,0,.18); }
+    .screen-top { display: flex; align-items: center; gap: 8px; height: 36px; padding: 0 12px; border-bottom: 1px solid #e6e3dd; background: #faf9f6; font-size: 9px; }
+    .screen-top b { margin-right: auto; }
+    .screen-top span { color: #7c776f; }
+    .patient-head { display: flex; align-items: center; gap: 11px; padding: 15px 18px; border-bottom: 1px solid #efede8; }
+    .patient-avatar { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; color: #fff; background: #694cb9; font-size: 11px; font-weight: 850; }
+    .patient-head strong, .patient-head small { display: block; }
+    .patient-head strong { font-size: 12px; }
+    .patient-head small { margin-top: 3px; color: var(--muted); font-size: 8px; }
+    .patient-status { margin-left: auto; padding: 5px 7px; border-radius: 999px; color: var(--green); background: var(--green-soft); font-size: 8px; font-weight: 850; }
+    .screen-content { display: grid; grid-template-columns: 1fr .7fr; gap: 13px; padding: 16px 18px; }
+    .screen-column { display: grid; gap: 10px; align-content: start; }
+    .ui-card { position: relative; padding: 13px; border: 1px solid #e3e0da; border-radius: 9px; background: #fff; }
+    .ui-card > span { display: block; color: #8b857d; font-size: 7px; font-weight: 800; text-transform: uppercase; }
+    .ui-card > strong { display: block; margin-top: 5px; font-size: 10px; }
+    .ui-card > small { display: block; margin-top: 5px; color: var(--muted); font-size: 8px; line-height: 1.4; }
+    .clinic-filter { display: flex; align-items: center; justify-content: space-between; }
+    .clinic-filter::after { content: "Bengaluru Clinic⌄"; padding: 5px 7px; border: 1px solid #dedad3; border-radius: 5px; color: #56514a; font-size: 7px; }
+    .grace-banner { padding: 12px 14px; border: 1px solid #f0c393; border-radius: 8px; background: #fff3da; }
+    .grace-banner span { color: #9b611c; font-size: 8px; font-weight: 800; }
+    .grace-banner strong { display: block; margin-top: 4px; color: #6d4212; font-size: 11px; }
+    .timer-box { display: flex; align-items: center; justify-content: space-between; }
+    .timer-box em { padding: 7px 9px; border-radius: 6px; color: #6a45bd; background: #f0eaff; font-size: 10px; font-style: normal; font-weight: 850; }
+
+    .target-ring { position: absolute; z-index: 3; border: 3px solid var(--coral); border-radius: 10px; opacity: 0; pointer-events: none; box-shadow: 0 0 0 5px rgba(255,125,102,.17); transition: opacity .2s ease, top .25s ease, left .25s ease, width .25s ease, height .25s ease; }
+    .capture-banner .target-ring { opacity: 1; left: 6%; top: 43%; width: 57%; height: 18%; }
+    .review-screen.focus-banner .target-ring { opacity: 1; left: 6%; top: 51%; width: 57%; height: 22%; }
+    .review-screen.focus-filter .target-ring { opacity: 1; left: 6%; top: 23%; width: 57%; height: 16%; }
+    .review-screen.focus-timer .target-ring { opacity: 1; left: 66%; top: 43%; width: 28%; height: 18%; }
+
+    .pointer { position: absolute; z-index: 5; left: 58%; top: 53%; width: 22px; height: 28px; transform: rotate(-18deg); filter: drop-shadow(0 2px 2px rgba(0,0,0,.2)); }
+    .pointer svg { width: 100%; height: 100%; }
+    .capture-tag { position: absolute; z-index: 7; right: 24px; bottom: 24px; display: flex; align-items: center; gap: 9px; padding: 11px 13px; border-radius: 10px; color: var(--ink); background: var(--lime); box-shadow: 0 12px 28px rgba(0,0,0,.24); font-size: 10px; font-weight: 850; opacity: 0; transform: translateY(8px); transition: opacity .2s ease, transform .2s ease; }
+    .capture-banner .capture-tag { opacity: 1; transform: translateY(0); }
+
+    .capture-control { display: flex; align-items: center; justify-content: space-between; gap: 14px; margin-top: 13px; padding: 14px; border: 1px solid #36342f; border-radius: 12px; color: #f8f6f1; background: #22211e; }
+    .capture-control div strong, .capture-control div small { display: block; }
+    .capture-control div strong { font-size: 11px; }
+    .capture-control div small { margin-top: 3px; color: #aaa49b; font-size: 9px; }
+    .capture-control .button { flex: 0 0 auto; }
+
+    .result-layout { min-height: auto; grid-template-columns: minmax(230px, .55fr) minmax(0, 1.65fr); align-items: start; }
+    .result-layout .stage-copy { position: sticky; top: 118px; }
+    .review-stack { display: grid; gap: 15px; }
+    .comparison-labels { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .comparison-card { padding: 18px; border: 1px solid var(--line); border-radius: 15px; background: #fff; }
+    .comparison-card.current { background: #faf9f6; }
+    .comparison-card.proposed { border-color: #cbbcf5; background: var(--purple-soft); }
+    .comparison-card span { font-size: 9px; font-weight: 850; letter-spacing: .08em; text-transform: uppercase; }
+    .comparison-card h3 { margin: 9px 0 6px; font-size: 16px; }
+    .comparison-card p { margin: 0; color: var(--muted); font-size: 10px; line-height: 1.5; }
+
+    .review-card { overflow: hidden; border: 1px solid #d5d0c8; border-radius: 18px; background: #fff; box-shadow: var(--shadow); }
+    .review-head { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 17px 20px; border-bottom: 1px solid var(--soft-line); background: #1d1b18; color: #fff; }
+    .review-head span { display: block; color: var(--lime); font-size: 9px; font-weight: 850; letter-spacing: .08em; text-transform: uppercase; }
+    .review-head h3 { margin: 4px 0 0; font-size: 17px; }
+    .draft-pill { padding: 6px 9px; border-radius: 999px; color: #d3cec5; background: #34312d; font-size: 9px; font-weight: 850; }
+    .review-body { display: grid; grid-template-columns: minmax(250px, 46%) 1fr; }
+    .review-visual { padding: 17px; border-right: 1px solid var(--soft-line); background: #f5f3ef; }
+    .review-screen { position: relative; min-height: 300px; overflow: hidden; border: 1px solid #d9d5ce; border-radius: 11px; background: #fff; }
+    .review-screen .screen-content { grid-template-columns: 1fr .7fr; padding: 10px; gap: 8px; }
+    .review-screen .patient-head { padding: 10px; }
+    .review-screen .ui-card { padding: 9px; }
+    .review-screen .grace-banner { padding: 9px; }
+    .review-screen .target-ring { z-index: 6; }
+    .correction { margin-top: 12px; }
+    .correction > span { display: block; margin-bottom: 7px; color: var(--muted); font-size: 9px; font-weight: 800; text-transform: uppercase; }
+    .target-options { display: flex; flex-wrap: wrap; gap: 6px; }
+    .target-option { padding: 7px 9px; border: 1px solid var(--line); border-radius: 8px; background: #fff; cursor: pointer; font-size: 9px; font-weight: 750; }
+    .target-option.is-selected { color: #fff; border-color: var(--purple); background: var(--purple); }
+
+    .review-form { display: grid; gap: 14px; padding: 20px; align-content: start; }
+    .evidence-line { display: flex; align-items: flex-start; gap: 9px; padding: 10px; border-radius: 9px; background: #f5f3ef; }
+    .evidence-line b { display: grid; place-items: center; flex: 0 0 auto; width: 22px; height: 22px; border-radius: 50%; color: #fff; background: var(--purple); font-size: 9px; }
+    .evidence-line strong, .evidence-line small { display: block; }
+    .evidence-line strong { font-size: 10px; }
+    .evidence-line small { margin-top: 3px; color: var(--muted); font-size: 9px; line-height: 1.4; }
+    .field { display: grid; gap: 6px; }
+    .field label { font-size: 9px; font-weight: 850; letter-spacing: .06em; text-transform: uppercase; }
+    .field textarea, .field select { width: 100%; border: 1px solid var(--line); border-radius: 9px; color: var(--ink); background: #fff; outline: none; }
+    .field textarea { min-height: 94px; padding: 11px; resize: vertical; font-size: 11px; line-height: 1.5; }
+    .field select { height: 40px; padding: 0 10px; font-size: 11px; }
+    .field textarea:focus, .field select:focus { border-color: var(--purple); box-shadow: 0 0 0 3px rgba(120,87,216,.12); }
+    .expected-result { padding: 11px; border: 1px solid #c1dfce; border-radius: 9px; background: var(--green-soft); }
+    .expected-result span { display: block; color: var(--green); font-size: 8px; font-weight: 850; letter-spacing: .07em; text-transform: uppercase; }
+    .expected-result strong { display: block; margin-top: 5px; font-size: 10px; line-height: 1.45; }
+    .review-form .button { width: 100%; }
+
+    .approval-result { display: none; align-items: flex-start; gap: 11px; padding: 15px; border: 1px solid #afd9c1; border-radius: 12px; background: var(--green-soft); }
+    .approval-result.is-visible { display: flex; animation: reveal .25s ease both; }
+    .approval-result strong, .approval-result small { display: block; }
+    .approval-result strong { color: var(--green); font-size: 12px; }
+    .approval-result small { margin-top: 4px; color: #42715a; font-size: 10px; line-height: 1.45; }
+
+    details.future { border: 1px solid var(--line); border-radius: 13px; background: #fff; }
+    details.future summary { padding: 14px 16px; cursor: pointer; font-size: 11px; font-weight: 800; }
+    .future-content { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; padding: 0 16px 16px; }
+    .future-content div { padding: 12px; border-radius: 10px; background: #f6f4f0; }
+    .future-content strong { display: block; font-size: 10px; }
+    .future-content small { display: block; margin-top: 4px; color: var(--muted); font-size: 9px; line-height: 1.4; }
+
+    .toast {
+      position: fixed;
+      z-index: 30;
+      left: 50%;
+      bottom: 24px;
+      max-width: calc(100% - 32px);
+      padding: 11px 15px;
+      border-radius: 10px;
+      color: #fff;
+      background: var(--ink);
+      box-shadow: 0 12px 30px rgba(0,0,0,.24);
+      font-size: 11px;
+      font-weight: 750;
+      opacity: 0;
+      pointer-events: none;
+      transform: translate(-50%, 10px);
+      transition: opacity .2s ease, transform .2s ease;
+    }
+    .toast.is-visible { opacity: 1; transform: translate(-50%, 0); }
+
+    .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+
+    @media (max-width: 900px) {
+      .stage-grid, .result-layout { grid-template-columns: 1fr; min-height: auto; }
+      .result-layout .stage-copy { position: static; }
+      .stage-copy { max-width: 650px; padding-top: 20px; }
+      .stage-copy h1, .stage-copy h2 { max-width: 700px; }
+      .notetaker-layout { grid-template-columns: 1fr; }
+      .transcript-panel { border-right: 0; border-bottom: 1px solid var(--soft-line); }
+      .review-body { grid-template-columns: 1fr; }
+      .review-visual { border-right: 0; border-bottom: 1px solid var(--soft-line); }
+    }
+
+    @media (max-width: 640px) {
+      .topbar { min-height: 64px; padding: 10px 14px; }
+      .brand small, .reset-button { display: none; }
+      .prototype-label { padding: 7px 9px; font-size: 9px; }
+      .progress-wrap { width: calc(100% - 24px); margin-top: 17px; }
+      .progress-summary { display: none; }
+      .progress { gap: 4px; }
+      .progress button { min-height: 36px; padding: 8px 4px; text-align: center; }
+      .progress button span { font-size: 8px; }
+      .progress button strong { display: none; }
+      main { width: calc(100% - 24px); margin-top: 8px; }
+      .stage-grid { gap: 20px; padding: 26px 0 42px; }
+      h1, .stage-copy h2 { font-size: 40px; }
+      .stage-copy > p { font-size: 16px; }
+      .actions .button { width: 100%; }
+      .window-bar span { display: none; }
+      .notetaker-layout { min-height: 0; }
+      .transcript-panel, .note-panel { padding: 18px; }
+      .knowledge-grid, .comparison-labels, .future-content { grid-template-columns: 1fr; }
+      .knowledge-card { min-height: 0; }
+      .source-options { grid-template-columns: 1fr; }
+      .source-option { display: grid; grid-template-columns: 92px 1fr; gap: 10px; align-items: center; }
+      .source-preview { height: 56px; margin: 0; }
+      .live-body { grid-template-columns: 1fr; }
+      .meeting-rail { border-right: 0; border-bottom: 1px solid #302e2a; }
+      .participant-grid { grid-template-columns: repeat(4, 1fr); }
+      .participant { aspect-ratio: 1; }
+      .live-quote { margin-top: 10px; }
+      .shared-screen { padding: 10px; }
+      .screen-browser { min-height: 380px; }
+      .screen-content { grid-template-columns: 1fr; }
+      .capture-control { align-items: stretch; flex-direction: column; }
+      .capture-control .button { width: 100%; }
+      .review-screen { min-height: 330px; }
+      .review-screen .screen-content { grid-template-columns: 1fr; }
+      .capture-banner .target-ring, .review-screen.focus-banner .target-ring { left: 5%; top: 38%; width: 90%; height: 15%; }
+      .review-screen.focus-filter .target-ring { left: 5%; top: 21%; width: 90%; height: 13%; }
+      .review-screen.focus-timer .target-ring { left: 5%; top: 72%; width: 90%; height: 14%; }
+      .pointer { left: 77%; top: 48%; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand" aria-label="Wispr concept">
+        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+        <span><strong>Wispr Notetaker</strong><small>+ proposed Screen Context</small></span>
+      </div>
+      <span class="prototype-label">Alternative simple prototype</span>
+      <button class="reset-button" type="button" data-reset>Restart demo</button>
+    </header>
+
+    <div class="progress-wrap">
+      <div class="progress-summary"><span>A guided product story</span><strong data-progress-copy>Step 1 of 5 · Today</strong></div>
+      <nav class="progress" aria-label="Prototype steps">
+        <button type="button" class="is-active is-available" data-step-nav="1"><span>01</span><strong>Today</strong></button>
+        <button type="button" data-step-nav="2" aria-disabled="true"><span>02</span><strong>The gap</strong></button>
+        <button type="button" data-step-nav="3" aria-disabled="true"><span>03</span><strong>Permission</strong></button>
+        <button type="button" data-step-nav="4" aria-disabled="true"><span>04</span><strong>Capture</strong></button>
+        <button type="button" data-step-nav="5" aria-disabled="true"><span>05</span><strong>Review</strong></button>
+      </nav>
+    </div>
+
+    <main>
+      <section class="step is-active" data-step="1" aria-labelledby="step-1-title">
+        <div class="stage-grid">
+          <div class="stage-copy">
+            <span class="eyebrow">Today · Current product</span>
+            <h1 id="step-1-title">Wispr remembers what was said.</h1>
+            <p>Notetaker turns meeting audio into a transcript, summary, decisions, and action items.</p>
+            <div class="plain-equation"><span>Current flow</span><strong>Meeting audio → useful written notes</strong></div>
+            <div class="actions"><button class="button" type="button" data-next="2">Show what gets lost <span aria-hidden="true">→</span></button></div>
+          </div>
+
+          <div class="demo-window" aria-label="Current Wispr Notetaker output">
+            <div class="window-bar"><i></i><i></i><i></i><strong>Wispr Notetaker</strong><span>Current product</span></div>
+            <div class="notetaker-layout">
+              <div class="transcript-panel">
+                <div class="meeting-meta"><span class="live-dot"></span><span>Meeting ended · 3 speakers · 28 min</span></div>
+                <h3>Booking Flow Review</h3>
+                <p>Transcript with speakers and timestamps</p>
+                <div class="transcript-list">
+                  <div class="transcript-line"><time>11:12</time><div><strong>Aditi</strong><p>The reschedule status now updates correctly.</p></div></div>
+                  <div class="transcript-line focus"><time>11:13</time><div><strong>Naman</strong><p>Change this banner to light yellow and make the timer bold.</p></div></div>
+                  <div class="transcript-line"><time>11:14</time><div><strong>Suryansh</strong><p>I can make that change before release.</p></div></div>
+                </div>
+              </div>
+              <aside class="note-panel">
+                <span class="panel-label">Generated meeting note</span>
+                <div class="summary-box"><strong>Summary</strong><p>The team approved the reschedule release after two visual updates.</p></div>
+                <div class="summary-box"><strong>Action items</strong><div class="action-row"><span>Change the banner to light yellow and make the timer bold · Suryansh</span></div></div>
+                <div class="missing-reference"><span>What is not saved</span><strong>Which banner and which timer?</strong></div>
+              </aside>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="step" data-step="2" aria-labelledby="step-2-title">
+        <div class="stage-grid">
+          <div class="stage-copy">
+            <span class="eyebrow">The gap</span>
+            <h2 id="step-2-title">The transcript hears “this.” It cannot see what “this” means.</h2>
+            <p>Someone must reopen the product, find the screen, take a screenshot, and explain the decision again.</p>
+            <div class="plain-equation"><span>Missing context</span><strong>Words are saved. The visual reference is lost.</strong></div>
+            <div class="actions"><button class="button secondary" type="button" data-back="1">Back</button><button class="button" type="button" data-next="3">Add Screen Context <span aria-hidden="true">→</span></button></div>
+          </div>
+
+          <div class="demo-window gap-window">
+            <div class="quote-card"><span>What the note says</span><blockquote>“Change this banner to light yellow and make the timer bold.”</blockquote></div>
+            <div class="knowledge-grid">
+              <article class="knowledge-card knows"><span>The note knows</span><h3>Who said what—and when</h3><ul><li>Naman said it</li><li>At 11:13 in the meeting</li><li>Suryansh owns the action</li></ul></article>
+              <article class="knowledge-card missing"><span>The note does not know</span><h3>What on screen “this” means</h3><ul><li>Which product screen</li><li>Which banner</li><li>Which timer state</li></ul></article>
+            </div>
+            <div class="rework-line"><strong>Manual work after the meeting:</strong> locate the product state → take a screenshot → mark the component → rewrite the task.</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="step" data-step="3" aria-labelledby="step-3-title">
+        <div class="stage-grid">
+          <div class="stage-copy">
+            <span class="eyebrow">Proposed add-on · Explicit consent</span>
+            <h2 id="step-3-title">Add the screen only when it matters.</h2>
+            <p>Normal Notetaker stays active. For a screen-based review, the presenter can optionally share one source for this meeting.</p>
+            <div class="plain-equation"><span>Safety boundary</span><strong>One selected source · visible status · pause anytime</strong></div>
+            <div class="actions"><button class="button secondary" type="button" data-back="2">Back</button></div>
+          </div>
+
+          <div class="demo-window permission-window">
+            <div class="baseline-strip"><span class="checkmark">✓</span><span><strong>Normal Notetaker is ready</strong><small>Transcript · summary · decisions · actions</small></span><span class="active-pill">ACTIVE</span></div>
+            <label class="context-toggle"><span><strong>Add Screen Context</strong><small>Link important comments to the exact screen and pointer location.</small></span><input type="checkbox" data-context-toggle checked><span class="switch" aria-hidden="true"></span></label>
+
+            <span class="source-label">Choose one source for this meeting</span>
+            <div class="source-options" role="radiogroup" aria-label="Screen source">
+              <button class="source-option is-selected" type="button" role="radio" aria-checked="true" data-source-option="Allo Operations window"><span class="source-preview"></span><span><strong>Allo Operations</strong><small>Recommended window</small></span></button>
+              <button class="source-option" type="button" role="radio" aria-checked="false" data-source-option="Entire display"><span class="source-preview"></span><span><strong>Entire display</strong><small>Everything visible</small></span></button>
+              <button class="source-option" type="button" role="radio" aria-checked="false" data-source-option="Google Meet tab"><span class="source-preview"></span><span><strong>Google Meet</strong><small>Browser tab only</small></span></button>
+            </div>
+
+            <label class="consent-row"><input type="checkbox" data-consent><span><strong>I informed everyone that Screen Context is on.</strong><small>Participants know the selected screen may be attached to the meeting note.</small></span></label>
+            <button class="button lime" type="button" data-start-capture disabled>Share selected screen and continue <span aria-hidden="true">→</span></button>
+          </div>
+        </div>
+      </section>
+
+      <section class="step" data-step="4" aria-labelledby="step-4-title">
+        <div class="stage-grid">
+          <div class="stage-copy">
+            <span class="eyebrow">One meeting moment</span>
+            <h2 id="step-4-title">Connect the sentence to the screen.</h2>
+            <p>When the decision is made, Wispr saves the words, exact screen state, and pointer location as one piece of evidence.</p>
+            <div class="plain-equation"><span>Proposed capture</span><strong>Comment + screenshot + pointer</strong></div>
+            <div class="actions"><button class="button secondary" type="button" data-back="3">Back</button><button class="button" type="button" data-review disabled>Review the visual action <span aria-hidden="true">→</span></button></div>
+          </div>
+
+          <div>
+            <div class="demo-window live-window">
+              <div class="window-bar"><i></i><i></i><i></i><strong>Booking Flow Review</strong><span>Proposed Screen Context is on</span></div>
+              <div class="live-header"><span><strong>Meeting in progress</strong><small>Notetaker is transcribing normally</small></span><span class="recording-pill">● SCREEN CONTEXT ON</span></div>
+              <div class="live-body">
+                <aside class="meeting-rail">
+                  <div class="participant-grid"><span class="participant">NJ</span><span class="participant">SK</span><span class="participant">AD</span><span class="participant">+1</span></div>
+                  <div class="live-quote"><strong>Naman · just now</strong>“Change this banner to light yellow and make the timer bold.”</div>
+                </aside>
+                <div class="shared-screen" data-shared-screen>
+                  <div class="screen-browser">
+                    <div class="screen-top"><b>Allo Operations</b><span>Patient profile</span></div>
+                    <div class="patient-head"><span class="patient-avatar">MK</span><span><strong>Mohan Kumar</strong><small>Patient · Bengaluru</small></span><span class="patient-status">ACTIVE</span></div>
+                    <div class="screen-content">
+                      <div class="screen-column">
+                        <div class="ui-card clinic-filter"><span>Fulfilment location</span><strong>Clinic selection</strong></div>
+                        <div class="grace-banner"><span>APPOINTMENT RESCHEDULED</span><strong>You have 20 minutes to undo this change</strong></div>
+                        <div class="ui-card"><span>Next appointment</span><strong>11 Aug · 3:00 PM</strong><small>Online counselling · Dr. Aditi</small></div>
+                      </div>
+                      <div class="screen-column">
+                        <div class="ui-card"><span>Status</span><strong>Venue confirmed</strong></div>
+                        <div class="ui-card timer-box"><span>Undo window</span><em>19:42</em></div>
+                        <div class="ui-card"><span>Owner</span><strong>Suryansh</strong><small>Frontend release</small></div>
+                      </div>
+                    </div>
+                  </div>
+                  <span class="target-ring"></span>
+                  <span class="pointer" aria-hidden="true"><svg viewBox="0 0 24 32" fill="none"><path d="M2 2L20 20H11L7 29L2 2Z" fill="#1d1b18" stroke="white" stroke-width="2"/></svg></span>
+                  <span class="capture-tag">✓ Visual moment linked to 11:13</span>
+                </div>
+              </div>
+            </div>
+            <div class="capture-control"><div><strong data-capture-title>Wispr has the transcript. Add the missing visual reference.</strong><small data-capture-copy>Capture only this decision-worthy moment—not continuous meeting footage.</small></div><button class="button lime" type="button" data-capture>Capture this moment</button></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="step" data-step="5" aria-labelledby="step-5-title">
+        <div class="stage-grid result-layout">
+          <div class="stage-copy">
+            <span class="eyebrow">Proposed V1 result</span>
+            <h2 id="step-5-title">One visual action brief.</h2>
+            <p>The user can correct what Wispr highlighted, edit the instruction, and approve it before sharing.</p>
+            <div class="plain-equation"><span>The whole proposal</span><strong>Words + exact screen → a task everyone understands</strong></div>
+            <div class="actions"><button class="button secondary" type="button" data-back="4">Back</button><button class="button secondary" type="button" data-reset>Restart</button></div>
+          </div>
+
+          <div class="review-stack">
+            <div class="comparison-labels">
+              <article class="comparison-card current"><span>Normal note</span><h3>“Change this banner.”</h3><p>The action is saved, but its visual reference is missing.</p></article>
+              <article class="comparison-card proposed"><span>With Screen Context</span><h3>Exact screen + highlighted banner</h3><p>The action is grounded in the product state discussed at 11:13.</p></article>
+            </div>
+
+            <section class="review-card" aria-label="Review visual action">
+              <div class="review-head"><div><span>Proposed visual action brief</span><h3>Review before sharing</h3></div><span class="draft-pill" data-draft-pill>Draft</span></div>
+              <div class="review-body">
+                <div class="review-visual">
+                  <div class="review-screen focus-banner" data-review-screen>
+                    <div class="screen-top"><b>Allo Operations</b><span>Patient profile</span></div>
+                    <div class="patient-head"><span class="patient-avatar">MK</span><span><strong>Mohan Kumar</strong><small>Patient · Bengaluru</small></span><span class="patient-status">ACTIVE</span></div>
+                    <div class="screen-content">
+                      <div class="screen-column">
+                        <div class="ui-card clinic-filter"><span>Fulfilment location</span><strong>Clinic selection</strong></div>
+                        <div class="grace-banner"><span>APPOINTMENT RESCHEDULED</span><strong>You have 20 minutes to undo this change</strong></div>
+                        <div class="ui-card"><span>Next appointment</span><strong>11 Aug · 3:00 PM</strong></div>
+                      </div>
+                      <div class="screen-column">
+                        <div class="ui-card"><span>Status</span><strong>Venue confirmed</strong></div>
+                        <div class="ui-card timer-box"><span>Undo window</span><em>19:42</em></div>
+                      </div>
+                    </div>
+                    <span class="target-ring"></span>
+                  </div>
+                  <div class="correction"><span>Did Wispr highlight the right component?</span><div class="target-options"><button class="target-option is-selected" type="button" data-target="banner">Yes · Banner</button><button class="target-option" type="button" data-target="timer">No · Timer</button><button class="target-option" type="button" data-target="filter">No · Clinic filter</button></div></div>
+                </div>
+
+                <form class="review-form" data-review-form>
+                  <div class="evidence-line"><b>11:13</b><span><strong>Source quote · Naman</strong><small>“Change this banner to light yellow and make the timer bold.”</small></span></div>
+                  <div class="field"><label for="action-copy">Requested change</label><textarea id="action-copy" data-action-copy>Change the highlighted reschedule banner to light yellow and make “20 minutes” bold. Keep the existing backend timer logic unchanged.</textarea></div>
+                  <div class="field"><label for="owner">Owner</label><select id="owner" data-owner><option value="">Choose an owner</option><option value="Suryansh" selected>Suryansh · Frontend</option><option value="Aditi">Aditi · Product</option><option value="Naman">Naman · Product</option></select></div>
+                  <div class="expected-result"><span>Expected result</span><strong data-expected-result>The reschedule banner is visually clearer without changing how the 20-minute window works.</strong></div>
+                  <button class="button lime" type="submit" data-approve>Approve visual action</button>
+                  <div class="approval-result" data-approval-result><span class="checkmark">✓</span><span><strong>Visual action approved</strong><small>The screenshot, component, instruction, owner, and source moment are ready to share.</small></span></div>
+                </form>
+              </div>
+            </section>
+
+            <details class="future"><summary>What could come later? <span aria-hidden="true">＋</span></summary><div class="future-content"><div><strong>Short visual recap</strong><small>A brief replay for someone who missed the meeting.</small></div><div><strong>Reviewed agent package</strong><small>An approved brief prepared for Codex, Linear, or Jira.</small></div></div></details>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div class="toast" role="status" aria-live="polite" data-toast></div>
+
+  <script>
+    (() => {
+      const steps = [...document.querySelectorAll('[data-step]')];
+      const navButtons = [...document.querySelectorAll('[data-step-nav]')];
+      const progressCopy = document.querySelector('[data-progress-copy]');
+      const labels = ['Today', 'The gap', 'Permission', 'Capture', 'Review'];
+      let currentStep = 1;
+      let maxStep = 1;
+      let captureComplete = false;
+      let toastTimer;
+
+      const showToast = message => {
+        const toast = document.querySelector('[data-toast]');
+        toast.textContent = message;
+        toast.classList.add('is-visible');
+        window.clearTimeout(toastTimer);
+        toastTimer = window.setTimeout(() => toast.classList.remove('is-visible'), 2400);
+      };
+
+      const updateProgress = () => {
+        navButtons.forEach((button, index) => {
+          const step = index + 1;
+          button.classList.toggle('is-active', step === currentStep);
+          button.classList.toggle('is-complete', step < currentStep);
+          button.classList.toggle('is-available', step <= maxStep);
+          button.setAttribute('aria-disabled', String(step > maxStep));
+          button.setAttribute('aria-current', step === currentStep ? 'step' : 'false');
+        });
+        progressCopy.textContent = `Step ${currentStep} of 5 · ${labels[currentStep - 1]}`;
+      };
+
+      const goTo = step => {
+        if (step > maxStep) return;
+        currentStep = step;
+        steps.forEach(panel => panel.classList.toggle('is-active', Number(panel.dataset.step) === step));
+        updateProgress();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        document.querySelector(`[data-step="${step}"] h1, [data-step="${step}"] h2`)?.focus({ preventScroll: true });
+      };
+
+      const unlockAndGo = step => {
+        maxStep = Math.max(maxStep, step);
+        goTo(step);
+      };
+
+      document.querySelectorAll('[data-next]').forEach(button => button.addEventListener('click', () => unlockAndGo(Number(button.dataset.next))));
+      document.querySelectorAll('[data-back]').forEach(button => button.addEventListener('click', () => goTo(Number(button.dataset.back))));
+      navButtons.forEach(button => button.addEventListener('click', () => goTo(Number(button.dataset.stepNav))));
+
+      const contextToggle = document.querySelector('[data-context-toggle]');
+      const consent = document.querySelector('[data-consent]');
+      const startCapture = document.querySelector('[data-start-capture]');
+      const syncPermission = () => { startCapture.disabled = !(contextToggle.checked && consent.checked); };
+      contextToggle.addEventListener('change', syncPermission);
+      consent.addEventListener('change', syncPermission);
+      document.querySelectorAll('[data-source-option]').forEach(option => option.addEventListener('click', () => {
+        document.querySelectorAll('[data-source-option]').forEach(item => {
+          const selected = item === option;
+          item.classList.toggle('is-selected', selected);
+          item.setAttribute('aria-checked', String(selected));
+        });
+        showToast(`${option.dataset.sourceOption} selected`);
+      }));
+      startCapture.addEventListener('click', () => unlockAndGo(4));
+
+      const sharedScreen = document.querySelector('[data-shared-screen]');
+      const captureButton = document.querySelector('[data-capture]');
+      const reviewButton = document.querySelector('[data-review]');
+      captureButton.addEventListener('click', () => {
+        captureComplete = true;
+        sharedScreen.classList.add('capture-banner');
+        captureButton.textContent = '✓ Moment captured';
+        captureButton.disabled = true;
+        reviewButton.disabled = false;
+        document.querySelector('[data-capture-title]').textContent = 'The comment and exact banner are now linked.';
+        document.querySelector('[data-capture-copy]').textContent = 'One visual decision moment is ready for review.';
+        showToast('Visual context linked to the 11:13 transcript moment');
+      });
+      reviewButton.addEventListener('click', () => {
+        if (captureComplete) unlockAndGo(5);
+      });
+
+      const reviewScreen = document.querySelector('[data-review-screen]');
+      const actionCopy = document.querySelector('[data-action-copy]');
+      const expectedResult = document.querySelector('[data-expected-result]');
+      const targetContent = {
+        banner: {
+          action: 'Change the highlighted reschedule banner to light yellow and make “20 minutes” bold. Keep the existing backend timer logic unchanged.',
+          result: 'The reschedule banner is visually clearer without changing how the 20-minute window works.'
+        },
+        timer: {
+          action: 'Make the highlighted countdown timer bold. Continue reading from the existing backend expiry timestamp.',
+          result: 'The countdown is easier to notice while its timing logic remains unchanged.'
+        },
+        filter: {
+          action: 'Make the highlighted clinic filter easier to find and keep Bengaluru Clinic selected.',
+          result: 'The fulfilment location is immediately visible without changing the selected clinic.'
+        }
+      };
+
+      document.querySelectorAll('[data-target]').forEach(button => button.addEventListener('click', () => {
+        const target = button.dataset.target;
+        document.querySelectorAll('[data-target]').forEach(item => item.classList.toggle('is-selected', item === button));
+        reviewScreen.className = `review-screen focus-${target}`;
+        actionCopy.value = targetContent[target].action;
+        expectedResult.textContent = targetContent[target].result;
+        document.querySelector('[data-draft-pill]').textContent = 'Corrected';
+        showToast(`Highlighted component changed to ${target}`);
+      }));
+
+      document.querySelector('[data-review-form]').addEventListener('submit', event => {
+        event.preventDefault();
+        if (!actionCopy.value.trim() || !document.querySelector('[data-owner]').value) {
+          showToast('Add an instruction and owner before approving');
+          return;
+        }
+        document.querySelector('[data-approval-result]').classList.add('is-visible');
+        document.querySelector('[data-draft-pill]').textContent = 'Approved';
+        document.querySelector('[data-draft-pill]').style.color = '#caff65';
+        document.querySelector('[data-approve]').textContent = '✓ Approved';
+        document.querySelector('[data-approve]').disabled = true;
+        showToast('Visual action approved and ready to share');
+      });
+
+      const reset = () => {
+        currentStep = 1;
+        maxStep = 1;
+        captureComplete = false;
+        contextToggle.checked = true;
+        consent.checked = false;
+        startCapture.disabled = true;
+        document.querySelectorAll('[data-source-option]').forEach((item, index) => {
+          item.classList.toggle('is-selected', index === 0);
+          item.setAttribute('aria-checked', String(index === 0));
+        });
+        sharedScreen.classList.remove('capture-banner');
+        captureButton.textContent = 'Capture this moment';
+        captureButton.disabled = false;
+        reviewButton.disabled = true;
+        document.querySelector('[data-capture-title]').textContent = 'Wispr has the transcript. Add the missing visual reference.';
+        document.querySelector('[data-capture-copy]').textContent = 'Capture only this decision-worthy moment—not continuous meeting footage.';
+        document.querySelector('[data-approval-result]').classList.remove('is-visible');
+        document.querySelector('[data-draft-pill]').textContent = 'Draft';
+        document.querySelector('[data-draft-pill]').removeAttribute('style');
+        document.querySelector('[data-approve]').textContent = 'Approve visual action';
+        document.querySelector('[data-approve]').disabled = false;
+        document.querySelectorAll('[data-target]').forEach(item => item.classList.toggle('is-selected', item.dataset.target === 'banner'));
+        reviewScreen.className = 'review-screen focus-banner';
+        actionCopy.value = targetContent.banner.action;
+        expectedResult.textContent = targetContent.banner.result;
+        goTo(1);
+      };
+
+      document.querySelectorAll('[data-reset]').forEach(button => button.addEventListener('click', reset));
+      updateProgress();
+    })();
+  </script>
+</body>
+</html>
